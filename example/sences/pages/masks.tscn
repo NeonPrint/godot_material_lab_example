@@ -1,0 +1,327 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://j2svyfvors15" path="res://example/sences/components/material_lab_tile.tscn" id="1_tile"]
+[ext_resource type="Shader" uid="uid://bf6ac5hq2iel4" path="res://example/sences/shaders/masks/blind.gdshader" id="2_blind"]
+[ext_resource type="Shader" uid="uid://bx8gs0ggd4d05" path="res://example/sences/shaders/masks/wedges.gdshader" id="3_wedges"]
+[ext_resource type="Shader" uid="uid://dte7o75d42chy" path="res://example/sences/shaders/masks/sectors.gdshader" id="4_sectors"]
+[ext_resource type="Shader" uid="uid://2sdeswrp7mlp" path="res://example/sences/shaders/masks/rings.gdshader" id="5_rings"]
+[ext_resource type="Shader" uid="uid://dtmbcihgoiav0" path="res://example/sences/shaders/masks/checkers.gdshader" id="6_checkers"]
+[ext_resource type="Shader" uid="uid://tcaxauo1g5o5" path="res://example/sences/shaders/masks/radial_segments.gdshader" id="7_radial_segments"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blind_1"]
+shader = ExtResource("2_blind")
+shader_parameter/example_type = 0
+shader_parameter/tiling = 5.0
+shader_parameter/speed = 0.2
+shader_parameter/time_offset = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blind_2"]
+shader = ExtResource("2_blind")
+shader_parameter/example_type = 1
+shader_parameter/tiling = 4.0
+shader_parameter/speed = 0.2
+shader_parameter/time_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blind_3"]
+shader = ExtResource("2_blind")
+shader_parameter/example_type = 1
+shader_parameter/tiling = 19.0
+shader_parameter/speed = 0.3
+shader_parameter/time_offset = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blind_4"]
+shader = ExtResource("2_blind")
+shader_parameter/example_type = 1
+shader_parameter/tiling = 5.0
+shader_parameter/speed = 0.2
+shader_parameter/time_offset = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wedges_1"]
+shader = ExtResource("3_wedges")
+shader_parameter/example_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wedges_2"]
+shader = ExtResource("3_wedges")
+shader_parameter/example_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wedges_3"]
+shader = ExtResource("3_wedges")
+shader_parameter/example_type = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sectors_1"]
+shader = ExtResource("4_sectors")
+shader_parameter/example_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sectors_2"]
+shader = ExtResource("4_sectors")
+shader_parameter/example_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rings_1"]
+shader = ExtResource("5_rings")
+shader_parameter/example_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rings_2"]
+shader = ExtResource("5_rings")
+shader_parameter/example_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_checkers_1"]
+shader = ExtResource("6_checkers")
+shader_parameter/example_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_checkers_2"]
+shader = ExtResource("6_checkers")
+shader_parameter/example_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_radial_segments_1"]
+shader = ExtResource("7_radial_segments")
+shader_parameter/example_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_radial_segments_2"]
+shader = ExtResource("7_radial_segments")
+shader_parameter/example_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_radial_segments_3"]
+shader = ExtResource("7_radial_segments")
+shader_parameter/example_type = 2
+
+[node name="Masks" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9254902, 0.9411765, 0.9490196, 1)
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="ContentCenter" type="CenterContainer" parent="PageMargin"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="PageMargin/ContentCenter"]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Column0" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBBlind" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBBlind"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBBlind/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Blind"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBBlind"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BlindMask1" parent="PageMargin/ContentCenter/Columns/Column0/VBBlind/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Blind Mask 1"
+effect_material = SubResource("ShaderMaterial_blind_1")
+
+[node name="BlindMask2" parent="PageMargin/ContentCenter/Columns/Column0/VBBlind/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Blind Mask 2"
+effect_material = SubResource("ShaderMaterial_blind_2")
+
+[node name="BlindMask3" parent="PageMargin/ContentCenter/Columns/Column0/VBBlind/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Blind Mask 3"
+effect_material = SubResource("ShaderMaterial_blind_3")
+
+[node name="BlindMask4" parent="PageMargin/ContentCenter/Columns/Column0/VBBlind/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Blind Mask 4"
+effect_material = SubResource("ShaderMaterial_blind_4")
+
+[node name="VBWedges" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBWedges"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBWedges/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Wedges"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBWedges"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Wedges1" parent="PageMargin/ContentCenter/Columns/Column0/VBWedges/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Wedges 1"
+effect_material = SubResource("ShaderMaterial_wedges_1")
+
+[node name="Wedges2" parent="PageMargin/ContentCenter/Columns/Column0/VBWedges/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Wedges 2"
+effect_material = SubResource("ShaderMaterial_wedges_2")
+
+[node name="Wedges3" parent="PageMargin/ContentCenter/Columns/Column0/VBWedges/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Wedges 3"
+effect_material = SubResource("ShaderMaterial_wedges_3")
+
+[node name="Column1" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBSectors" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBSectors"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBSectors/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Sectors"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBSectors"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Sectors1" parent="PageMargin/ContentCenter/Columns/Column1/VBSectors/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Sectors 1"
+effect_material = SubResource("ShaderMaterial_sectors_1")
+
+[node name="Sectors2" parent="PageMargin/ContentCenter/Columns/Column1/VBSectors/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Sectors 2"
+effect_material = SubResource("ShaderMaterial_sectors_2")
+
+[node name="VBRings" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBRings"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBRings/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Rings"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBRings"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Rings1" parent="PageMargin/ContentCenter/Columns/Column1/VBRings/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Rings 1"
+effect_material = SubResource("ShaderMaterial_rings_1")
+
+[node name="Rings2" parent="PageMargin/ContentCenter/Columns/Column1/VBRings/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Rings 2"
+effect_material = SubResource("ShaderMaterial_rings_2")
+
+[node name="Column2" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBCheckers" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBCheckers"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column2/VBCheckers/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Checkers"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBCheckers"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Checkers1" parent="PageMargin/ContentCenter/Columns/Column2/VBCheckers/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Checkers 1"
+effect_material = SubResource("ShaderMaterial_checkers_1")
+
+[node name="Checkers2" parent="PageMargin/ContentCenter/Columns/Column2/VBCheckers/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Checkers 2"
+effect_material = SubResource("ShaderMaterial_checkers_2")
+
+[node name="VBRadialSegments" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBRadialSegments"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column2/VBRadialSegments/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Radial segments"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBRadialSegments"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RadialSegments1" parent="PageMargin/ContentCenter/Columns/Column2/VBRadialSegments/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Radial Segments 1"
+effect_material = SubResource("ShaderMaterial_radial_segments_1")
+
+[node name="RadialSegments2" parent="PageMargin/ContentCenter/Columns/Column2/VBRadialSegments/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Radial Segments 2"
+effect_material = SubResource("ShaderMaterial_radial_segments_2")
+
+[node name="RadialSegments3" parent="PageMargin/ContentCenter/Columns/Column2/VBRadialSegments/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Radial Segments 3"
+effect_material = SubResource("ShaderMaterial_radial_segments_3")

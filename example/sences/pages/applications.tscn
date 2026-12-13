@@ -1,0 +1,828 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://example/sences/components/material_lab_modular_tile.tscn" id="1_modular_tile"]
+[ext_resource type="PackedScene" path="res://example/sences/components/applications_button_stylized.tscn" id="2_btn_stylized"]
+[ext_resource type="PackedScene" path="res://example/sences/components/applications_button_minimal.tscn" id="3_btn_minimal"]
+[ext_resource type="PackedScene" path="res://example/sences/components/applications_button_scifi.tscn" id="4_btn_scifi"]
+[ext_resource type="PackedScene" path="res://example/sences/components/applications_inventory_slot.tscn" id="5_inv_slot"]
+[ext_resource type="Shader" uid="uid://bydw31rgqy10x" path="res://example/sences/shaders/patterns/halftone.gdshader" id="6_halftone"]
+[ext_resource type="Shader" uid="uid://dbymhn6vm50pq" path="res://example/sences/shaders/applications/liquid_fill.gdshader" id="7_liquid"]
+[ext_resource type="Shader" uid="uid://7wj8x10rt748" path="res://example/sences/shaders/applications/progress_bar_segmented.gdshader" id="8_progress"]
+[ext_resource type="Shader" uid="uid://dqkhtgvyoc3a8" path="res://example/sences/shaders/applications/led_background.gdshader" id="9_led"]
+[ext_resource type="Shader" uid="uid://blbh8whjsii0h" path="res://example/sences/shaders/applications/objective_fill.gdshader" id="10_objective"]
+[ext_resource type="Shader" uid="uid://c5g8p770ssfvj" path="res://example/sences/shaders/applications/inventory_slot.gdshader" id="11_slot"]
+[ext_resource type="Shader" uid="uid://cxibhspltfddx" path="res://example/sences/shaders/applications/profile_card.gdshader" id="12_profile"]
+[ext_resource type="Texture2D" uid="uid://be2vrbilidwt2" path="res://textures/t_ui_oxo.png" id="13_oxo"]
+[ext_resource type="Texture2D" uid="uid://djob03lxkkagl" path="res://textures/t_ui_numbers.png" id="14_numbers"]
+[ext_resource type="Texture2D" uid="uid://doi8meiof6avp" path="res://textures/t_ui_noise.png" id="15_noise"]
+[ext_resource type="Texture2D" uid="uid://cywmki5sudxcc" path="res://textures/t_ui_bow.png" id="16_bow"]
+[ext_resource type="Texture2D" uid="uid://csarpldi255dw" path="res://textures/t_ui_shield.png" id="17_shield"]
+[ext_resource type="Texture2D" uid="uid://7yjdg7jipr2h" path="res://textures/t_ui_sword.png" id="18_sword"]
+[ext_resource type="Texture2D" uid="uid://dvg0re00orvwr" path="res://textures/t_ui_potion.png" id="19_potion"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_halftone_bg"]
+shader = ExtResource("6_halftone")
+shader_parameter/example_type = 0
+shader_parameter/source_texture = ExtResource("13_oxo")
+shader_parameter/dot_density = 30.0
+shader_parameter/dot_min_size = -0.2
+shader_parameter/dot_max_size = 0.8
+shader_parameter/dot_glow_min = 0.0
+shader_parameter/dot_glow_max = 0.5
+shader_parameter/dot_roundness = 0.0
+shader_parameter/halftone_pan_speed = Vector2(-0.01, 0.005)
+shader_parameter/halftone_pattern_rotation = 0.08
+shader_parameter/gradient_color_1 = Color(0.658823, 0.988235, 0.525491, 1)
+shader_parameter/gradient_color_2 = Color(0.984314, 1, 0, 1)
+shader_parameter/bg_box_color = Color(0.988235, 0, 0.42353, 1)
+shader_parameter/radial_gradient_size = 0.5
+shader_parameter/blind_mask_tiling = 3.0
+shader_parameter/blind_mask_progress = 1.289903
+shader_parameter/blind_mask_feather = -0.908
+shader_parameter/middle_mask_rotation = -0.04
+shader_parameter/middle_mask_strength = -0.094
+shader_parameter/skew_amount = 0.12
+shader_parameter/skew_rotation = -0.556
+shader_parameter/skew_mask_threshold = 0.0
+shader_parameter/skew_mask_feather = 0.002
+shader_parameter/box_scale = 0.95
+shader_parameter/box_scale_center = Vector2(1.780409, 0.866695)
+shader_parameter/bg_box_scale = 0.899
+shader_parameter/bg_box_scale_center = Vector2(1, 0.5)
+shader_parameter/bg_box_skew_amount = 0.14
+shader_parameter/bg_box_skew_rotation = 0.528
+shader_parameter/bg_box_threshold = -0.016
+shader_parameter/bg_box_feather = 0.005
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_liquid_1"]
+shader = ExtResource("7_liquid")
+shader_parameter/fill_amount = 0.906667
+shader_parameter/liquid_color_1 = Color(0, 1, 0.526985, 1)
+shader_parameter/liquid_color_2 = Color(1, 0.808522, 0.282064, 1)
+shader_parameter/bg_color = Color(0.81996, 1, 0.979248, 1)
+shader_parameter/bubbles_additive_color = Color(0, 1, 0.35504, 1)
+shader_parameter/bubbles_tiling = 10.0
+shader_parameter/bubble_outline_thickness = 0.01
+shader_parameter/bubble_fill_opacity = 0.2
+shader_parameter/bubble_min_speed = 0.3
+shader_parameter/bubble_max_speed = 1.0
+shader_parameter/bubble_start_size = 0.2
+shader_parameter/bubble_middle_size = 1.0
+shader_parameter/bubble_end_size = 0.4
+shader_parameter/bubble_horizontal_wiggle = 0.2
+shader_parameter/bubble_start_opacity = 1.0
+shader_parameter/bubble_end_opacity = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_liquid_2"]
+shader = ExtResource("7_liquid")
+shader_parameter/fill_amount = 0.633334
+shader_parameter/liquid_color_1 = Color(0, 0.197187, 0.89157, 1)
+shader_parameter/liquid_color_2 = Color(0.436994, 0.742573, 1, 1)
+shader_parameter/bg_color = Color(0.81996, 1, 0.979248, 1)
+shader_parameter/bubbles_additive_color = Color(0.44971, 0.736407, 0.801223, 1)
+shader_parameter/bubbles_tiling = 10.0
+shader_parameter/bubble_outline_thickness = 0.01
+shader_parameter/bubble_fill_opacity = 0.2
+shader_parameter/bubble_min_speed = 0.3
+shader_parameter/bubble_max_speed = 1.0
+shader_parameter/bubble_start_size = 0.2
+shader_parameter/bubble_middle_size = 1.0
+shader_parameter/bubble_end_size = 0.4
+shader_parameter/bubble_horizontal_wiggle = 0.2
+shader_parameter/bubble_start_opacity = 1.0
+shader_parameter/bubble_end_opacity = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_liquid_3"]
+shader = ExtResource("7_liquid")
+shader_parameter/fill_amount = 0.433334
+shader_parameter/liquid_color_1 = Color(0.89157, 0, 0.197639, 1)
+shader_parameter/liquid_color_2 = Color(1, 0.572104, 0, 1)
+shader_parameter/bg_color = Color(0.81996, 1, 0.979248, 1)
+shader_parameter/bubbles_additive_color = Color(0.801223, 0.31911, 0.271582, 1)
+shader_parameter/bubbles_tiling = 10.0
+shader_parameter/bubble_outline_thickness = 0.01
+shader_parameter/bubble_fill_opacity = 0.2
+shader_parameter/bubble_min_speed = 0.3
+shader_parameter/bubble_max_speed = 1.0
+shader_parameter/bubble_start_size = 0.2
+shader_parameter/bubble_middle_size = 1.0
+shader_parameter/bubble_end_size = 0.4
+shader_parameter/bubble_horizontal_wiggle = 0.2
+shader_parameter/bubble_start_opacity = 1.0
+shader_parameter/bubble_end_opacity = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_minimal_bg"]
+content_margin_left = 16.0
+content_margin_top = 18.0
+content_margin_right = 16.0
+content_margin_bottom = 18.0
+bg_color = Color(0.9254902, 0.9411765, 0.9490196, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_progress_1"]
+shader = ExtResource("8_progress")
+shader_parameter/shape_type = 0
+shader_parameter/num_steps = 10.0
+shader_parameter/corner_roundness = 0.0
+shader_parameter/pip_size_x = 2.5
+shader_parameter/pip_size_y = 2.5
+shader_parameter/glow_max = 0.3
+shader_parameter/is_empty_pip_only_outline = 0.0
+shader_parameter/empty_pip_alpha = 1.0
+shader_parameter/filled_pip_alpha = 1.0
+shader_parameter/outline_thickness = 0.02
+shader_parameter/flipped_triangles_y_offset = 0.1
+shader_parameter/shear_slant = 0.0
+shader_parameter/empty_pip_color = Color(0.812371, 0.859733, 0.854162, 1)
+shader_parameter/filled_pip_color = Color(0.229454, 0.92621, 0.584241, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_progress_2"]
+shader = ExtResource("8_progress")
+shader_parameter/shape_type = 1
+shader_parameter/num_steps = 10.0
+shader_parameter/corner_roundness = 0.3
+shader_parameter/pip_size_x = 2.8
+shader_parameter/pip_size_y = 2.5
+shader_parameter/glow_max = 0.3
+shader_parameter/is_empty_pip_only_outline = 0.76
+shader_parameter/empty_pip_alpha = 1.0
+shader_parameter/filled_pip_alpha = 1.0
+shader_parameter/outline_thickness = 0.02
+shader_parameter/flipped_triangles_y_offset = 0.1
+shader_parameter/shear_slant = 0.0625
+shader_parameter/empty_pip_color = Color(1, 1, 1, 1)
+shader_parameter/filled_pip_color = Color(0.92621, 0.778856, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_progress_3"]
+shader = ExtResource("8_progress")
+shader_parameter/shape_type = 2
+shader_parameter/num_steps = 10.0
+shader_parameter/corner_roundness = 0.3
+shader_parameter/pip_size_x = 2.8
+shader_parameter/pip_size_y = 2.8
+shader_parameter/glow_max = 0.3
+shader_parameter/is_empty_pip_only_outline = 0.0
+shader_parameter/empty_pip_alpha = 0.5
+shader_parameter/filled_pip_alpha = 1.0
+shader_parameter/outline_thickness = 0.02
+shader_parameter/flipped_triangles_y_offset = -0.4
+shader_parameter/shear_slant = 0.0
+shader_parameter/empty_pip_color = Color(0.532794, 0.244835, 0.365203, 1)
+shader_parameter/filled_pip_color = Color(1, 0.704805, 0.809864, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_led_screen"]
+shader = ExtResource("9_led")
+shader_parameter/pixel_tiling = 40.0
+shader_parameter/pixel_size = 0.6
+shader_parameter/pixel_glow_max = 0.3
+shader_parameter/pixel_roundness = 0.1
+shader_parameter/grid_opacity = 0.9
+shader_parameter/additive_pixel_variation = 0.2
+shader_parameter/aberration_amount = Vector2(0.16, 0.22)
+shader_parameter/line_grid_color = Color(0.345362, 0.57274, 0.604467, 1)
+shader_parameter/pixel_color = Color(0.553654, 0.663243, 0.793508, 1)
+shader_parameter/glow_color_additive = Color(0.878393, 0.909645, 0.94902, 1)
+shader_parameter/glow_size = 0.7
+shader_parameter/glow_max = 0.5
+shader_parameter/glow_power = 2.0
+shader_parameter/numbers_texture = ExtResource("14_numbers")
+shader_parameter/show_texture = 0.0
+shader_parameter/number_color = Color(1, 0.554719, 0.560082, 1)
+shader_parameter/container_feather = 0.03
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_led_dotmatrix"]
+shader = ExtResource("9_led")
+shader_parameter/pixel_tiling = 40.0
+shader_parameter/pixel_size = 0.5
+shader_parameter/pixel_glow_max = 0.8
+shader_parameter/pixel_roundness = 0.5
+shader_parameter/grid_opacity = 1.0
+shader_parameter/additive_pixel_variation = 0.1
+shader_parameter/aberration_amount = Vector2(0, 0)
+shader_parameter/line_grid_color = Color(0, 0, 0, 1)
+shader_parameter/pixel_color = Color(0.374126, 0.196321, 0.200821, 1)
+shader_parameter/glow_color_additive = Color(0.94902, 0, 0.287766, 1)
+shader_parameter/glow_size = 0.4
+shader_parameter/glow_max = 1.2
+shader_parameter/glow_power = 3.0
+shader_parameter/numbers_texture = ExtResource("14_numbers")
+shader_parameter/show_texture = 1.0
+shader_parameter/number_color = Color(1, 0.524931, 0.524931, 1)
+shader_parameter/container_feather = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_objective_1"]
+shader = ExtResource("10_objective")
+shader_parameter/shape_scale = 0.65
+shader_parameter/glow_max = 0.02
+shader_parameter/spacing = 0.3
+shader_parameter/fill_color_1 = Color(0.194966, 0.58595, 1, 1)
+shader_parameter/fill_color_2 = Color(0.184555, 0.206595, 0.374126, 1)
+shader_parameter/outline_thickness_empty = 0.08
+shader_parameter/outline_thickness_full = 0.2
+shader_parameter/progress_color_start = Color(0, 0.217369, 0.94902, 1)
+shader_parameter/progress_color_end = Color(0, 0.836186, 0.94902, 1)
+shader_parameter/progress_bg_color = Color(0.568603, 0.572714, 0.608135, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_objective_2"]
+shader = ExtResource("10_objective")
+shader_parameter/shape_scale = 0.65
+shader_parameter/glow_max = 0.02
+shader_parameter/spacing = 0.3
+shader_parameter/fill_color_1 = Color(1, 0.397071, 0.38983, 1)
+shader_parameter/fill_color_2 = Color(0.785693, 0, 0.498457, 1)
+shader_parameter/outline_thickness_empty = 0.08
+shader_parameter/outline_thickness_full = 0.2
+shader_parameter/progress_color_start = Color(0.94902, 0, 0.700781, 1)
+shader_parameter/progress_color_end = Color(1, 0, 0.093551, 1)
+shader_parameter/progress_bg_color = Color(0.568603, 0.572714, 0.608135, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_slot_1"]
+shader = ExtResource("11_slot")
+shader_parameter/is_active = 0.0
+shader_parameter/is_hovered = 0.0
+shader_parameter/item_texture = ExtResource("16_bow")
+shader_parameter/noise_texture = ExtResource("15_noise")
+shader_parameter/texture_scale = 0.766667
+shader_parameter/texture_scale_active = 1.0
+shader_parameter/texture_hovered_additional_scale = 0.1
+shader_parameter/texture_offset = Vector2(0, 0)
+shader_parameter/texture_offset_active = Vector2(0.14, -0.12)
+shader_parameter/box_scale = 0.85
+shader_parameter/box_fill_opacity = 1.0
+shader_parameter/noise_intensity = 0.02
+shader_parameter/glow_min = 0.006
+shader_parameter/glow_max = 0.12
+shader_parameter/frame_thickness = -0.06
+shader_parameter/noise_panning_speed = Vector2(0.01, 0.02)
+shader_parameter/bg_gradient_noise_intensity = 0.4
+shader_parameter/bg_gradient_size = 0.25
+shader_parameter/bg_gradient_glow_min = 0.0
+shader_parameter/bg_gradient_glow_max = 1.0
+shader_parameter/bg_gradient_pos_color_1 = 0.0
+shader_parameter/bg_gradient_pos_color_2 = 0.5
+shader_parameter/bg_gradient_pos_color_3 = 1.0
+shader_parameter/bg_gradient_color_1 = Color(0, 0.119615, 0.259319, 1)
+shader_parameter/bg_gradient_color_2 = Color(0.325652, 0.407427, 0.753364, 1)
+shader_parameter/bg_gradient_color_3 = Color(0.32078, 0.612733, 0.833585, 1)
+shader_parameter/bg_gradient_color_3_active = Color(0.441791, 0.843145, 1, 1)
+shader_parameter/base_frame_color = Color(0.682939, 0.795834, 1, 1)
+shader_parameter/hovered_gradient_color = Color(0.773479, 0.976244, 1, 1)
+shader_parameter/frame_speed = -0.2
+shader_parameter/frame_subdivisions = 4.0
+shader_parameter/frame_contrast = 2.0
+shader_parameter/frame_alpha_intensity = 3.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_slot_2"]
+shader = ExtResource("11_slot")
+shader_parameter/is_active = 0.0
+shader_parameter/is_hovered = 0.0
+shader_parameter/item_texture = ExtResource("17_shield")
+shader_parameter/noise_texture = ExtResource("15_noise")
+shader_parameter/texture_scale = 0.7
+shader_parameter/texture_scale_active = 0.9
+shader_parameter/texture_hovered_additional_scale = 0.1
+shader_parameter/texture_offset = Vector2(0, 0)
+shader_parameter/texture_offset_active = Vector2(0.1, -0.05)
+shader_parameter/box_scale = 0.85
+shader_parameter/box_fill_opacity = 1.0
+shader_parameter/noise_intensity = 0.02
+shader_parameter/glow_min = 0.006
+shader_parameter/glow_max = 0.12
+shader_parameter/frame_thickness = -0.06
+shader_parameter/noise_panning_speed = Vector2(0, 0.05)
+shader_parameter/bg_gradient_noise_intensity = 0.05
+shader_parameter/bg_gradient_size = 0.36
+shader_parameter/bg_gradient_glow_min = 0.0
+shader_parameter/bg_gradient_glow_max = 0.75
+shader_parameter/bg_gradient_pos_color_1 = 0.0
+shader_parameter/bg_gradient_pos_color_2 = 0.3
+shader_parameter/bg_gradient_pos_color_3 = 1.0
+shader_parameter/bg_gradient_color_1 = Color(0.367329, 0.254179, 0, 1)
+shader_parameter/bg_gradient_color_2 = Color(0.785693, 0.457814, 0.179889, 1)
+shader_parameter/bg_gradient_color_3 = Color(0.904765, 0.826815, 0.790158, 1)
+shader_parameter/bg_gradient_color_3_active = Color(1, 0.783355, 0.497578, 1)
+shader_parameter/base_frame_color = Color(1, 0.784031, 0.518037, 1)
+shader_parameter/hovered_gradient_color = Color(1, 0.754546, 0.418127, 1)
+shader_parameter/frame_speed = -0.2
+shader_parameter/frame_subdivisions = 4.0
+shader_parameter/frame_contrast = 2.0
+shader_parameter/frame_alpha_intensity = 3.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_slot_3"]
+shader = ExtResource("11_slot")
+shader_parameter/is_active = 0.0
+shader_parameter/is_hovered = 0.0
+shader_parameter/item_texture = ExtResource("18_sword")
+shader_parameter/noise_texture = ExtResource("15_noise")
+shader_parameter/texture_scale = 0.7
+shader_parameter/texture_scale_active = 1.2
+shader_parameter/texture_hovered_additional_scale = 0.1
+shader_parameter/texture_offset = Vector2(0, 0)
+shader_parameter/texture_offset_active = Vector2(0.2, 0.2)
+shader_parameter/box_scale = 0.85
+shader_parameter/box_fill_opacity = 1.0
+shader_parameter/noise_intensity = 0.02
+shader_parameter/glow_min = 0.006
+shader_parameter/glow_max = 0.12
+shader_parameter/frame_thickness = -0.06
+shader_parameter/noise_panning_speed = Vector2(-0.02, 0.03)
+shader_parameter/bg_gradient_noise_intensity = 0.0
+shader_parameter/bg_gradient_size = 0.5
+shader_parameter/bg_gradient_glow_min = -0.3
+shader_parameter/bg_gradient_glow_max = 0.6
+shader_parameter/bg_gradient_pos_color_1 = 0.0
+shader_parameter/bg_gradient_pos_color_2 = 0.25
+shader_parameter/bg_gradient_pos_color_3 = 1.0
+shader_parameter/bg_gradient_color_1 = Color(0.172892, 0.367329, 0, 1)
+shader_parameter/bg_gradient_color_2 = Color(0.530679, 0.54136, 0.21631, 1)
+shader_parameter/bg_gradient_color_3 = Color(0.873693, 0.904765, 0.563997, 1)
+shader_parameter/bg_gradient_color_3_active = Color(1, 0.935649, 0.540906, 1)
+shader_parameter/base_frame_color = Color(0.808409, 1, 0.575855, 1)
+shader_parameter/hovered_gradient_color = Color(0.980811, 1, 0.407271, 1)
+shader_parameter/frame_speed = -0.2
+shader_parameter/frame_subdivisions = 4.0
+shader_parameter/frame_contrast = 2.0
+shader_parameter/frame_alpha_intensity = 3.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_slot_4"]
+shader = ExtResource("11_slot")
+shader_parameter/is_active = 0.0
+shader_parameter/is_hovered = 0.0
+shader_parameter/item_texture = ExtResource("19_potion")
+shader_parameter/noise_texture = ExtResource("15_noise")
+shader_parameter/texture_scale = 0.76
+shader_parameter/texture_scale_active = 0.9
+shader_parameter/texture_hovered_additional_scale = 0.1
+shader_parameter/texture_offset = Vector2(0, 0)
+shader_parameter/texture_offset_active = Vector2(0, 0)
+shader_parameter/box_scale = 0.85
+shader_parameter/box_fill_opacity = 1.0
+shader_parameter/noise_intensity = 0.02
+shader_parameter/glow_min = 0.006
+shader_parameter/glow_max = 0.12
+shader_parameter/frame_thickness = -0.06
+shader_parameter/noise_panning_speed = Vector2(-0.02, 0.03)
+shader_parameter/bg_gradient_noise_intensity = 0.2
+shader_parameter/bg_gradient_size = 0.5
+shader_parameter/bg_gradient_glow_min = -0.3
+shader_parameter/bg_gradient_glow_max = 0.6
+shader_parameter/bg_gradient_pos_color_1 = 0.0
+shader_parameter/bg_gradient_pos_color_2 = 0.25
+shader_parameter/bg_gradient_pos_color_3 = 1.0
+shader_parameter/bg_gradient_color_1 = Color(0.259322, 0.01562, 0.217015, 1)
+shader_parameter/bg_gradient_color_2 = Color(0.54136, 0, 0.180841, 1)
+shader_parameter/bg_gradient_color_3 = Color(0.967238, 0.522385, 0.404445, 1)
+shader_parameter/bg_gradient_color_3_active = Color(1, 0.31635, 0.31635, 1)
+shader_parameter/base_frame_color = Color(0.996558, 0.387125, 0.407927, 1)
+shader_parameter/hovered_gradient_color = Color(1, 0.468182, 0.59111, 1)
+shader_parameter/frame_speed = -0.2
+shader_parameter/frame_subdivisions = 4.0
+shader_parameter/frame_contrast = 2.0
+shader_parameter/frame_alpha_intensity = 3.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_profile_card"]
+shader = ExtResource("12_profile")
+shader_parameter/profile_texture = ExtResource("13_oxo")
+shader_parameter/image_scale = 1.135393
+shader_parameter/image_offset = Vector2(0, 0.02)
+shader_parameter/bob_speed = 0.3
+shader_parameter/background_color = Color(0.850981, 1, 0, 1)
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/skew_amount = 0.124
+shader_parameter/skew_rotation = -0.09162
+shader_parameter/box_scale = 0.856
+shader_parameter/box_scale_center = Vector2(0.331331, 0.348)
+shader_parameter/outline_skew_amount = 0.068
+shader_parameter/outline_skew_rotation = -0.104
+shader_parameter/box_outline_scale = 0.981824
+shader_parameter/box_outline_scale_center = Vector2(0.5, 0.168087)
+shader_parameter/box_feather = 0.01
+
+[node name="Applications" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9254902, 0.9411765, 0.9490196, 1)
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="ContentCenter" type="CenterContainer" parent="PageMargin"]
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="PageMargin/ContentCenter"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Row1" type="HBoxContainer" parent="PageMargin/ContentCenter/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StylizedMenu" parent="PageMargin/ContentCenter/Rows/Row1" instance=ExtResource("1_modular_tile")]
+custom_minimum_size = Vector2(440, 516)
+layout_mode = 2
+tile_text = "Stylized menu"
+tile_width = 440.0
+tile_height = 516.0
+
+[node name="HalftoneMenu" type="Control" parent="PageMargin/ContentCenter/Rows/Row1/StylizedMenu/VB/ContentMargin/ContentSlot"]
+custom_minimum_size = Vector2(408, 444)
+layout_mode = 2
+
+[node name="HalftoneBG" type="ColorRect" parent="PageMargin/ContentCenter/Rows/Row1/StylizedMenu/VB/ContentMargin/ContentSlot/HalftoneMenu"]
+material = SubResource("ShaderMaterial_halftone_bg")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -204.0
+offset_top = -204.0
+offset_right = 204.0
+offset_bottom = 204.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Buttons" type="VBoxContainer" parent="PageMargin/ContentCenter/Rows/Row1/StylizedMenu/VB/ContentMargin/ContentSlot/HalftoneMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -164.0
+offset_right = 150.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -8
+
+[node name="Slot0" type="Control" parent="PageMargin/ContentCenter/Rows/Row1/StylizedMenu/VB/ContentMargin/ContentSlot/HalftoneMenu/Buttons"]
+custom_minimum_size = Vector2(300, 88)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Btn0" parent="PageMargin/ContentCenter/Rows/Row1/StylizedMenu/VB/ContentMargin/ContentSlot/HalftoneMenu/Buttons/Slot0" instance=ExtResource("2_btn_stylized")]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 88.0
+rotation = -0.15707964
+pivot_offset = Vector2(150, 44)
+
+[node name="Slot1" type="Control" parent="PageMargin/ContentCenter/Rows/Row1/StylizedMenu/VB/ContentMargin/ContentSlot/HalftoneMenu/Buttons"]
+custom_minimum_size = Vector2(300, 88)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Btn1" parent="PageMargin/ContentCenter/Rows/Row1/StylizedMenu/VB/ContentMargin/ContentSlot/HalftoneMenu/Buttons/Slot1" instance=ExtResource("2_btn_stylized")]
+layout_mode = 0
+offset_left = 15.0
+offset_right = 315.0
+offset_bottom = 88.0
+rotation = -0.05235988
+pivot_offset = Vector2(150, 44)
+
+[node name="Slot2" type="Control" parent="PageMargin/ContentCenter/Rows/Row1/StylizedMenu/VB/ContentMargin/ContentSlot/HalftoneMenu/Buttons"]
+custom_minimum_size = Vector2(300, 88)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Btn2" parent="PageMargin/ContentCenter/Rows/Row1/StylizedMenu/VB/ContentMargin/ContentSlot/HalftoneMenu/Buttons/Slot2" instance=ExtResource("2_btn_stylized")]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 88.0
+rotation = 0.05235988
+pivot_offset = Vector2(150, 44)
+
+[node name="Slot3" type="Control" parent="PageMargin/ContentCenter/Rows/Row1/StylizedMenu/VB/ContentMargin/ContentSlot/HalftoneMenu/Buttons"]
+custom_minimum_size = Vector2(300, 88)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Btn3" parent="PageMargin/ContentCenter/Rows/Row1/StylizedMenu/VB/ContentMargin/ContentSlot/HalftoneMenu/Buttons/Slot3" instance=ExtResource("2_btn_stylized")]
+layout_mode = 0
+offset_left = -24.0
+offset_right = 276.0
+offset_bottom = 88.0
+rotation = 0.20943952
+pivot_offset = Vector2(150, 44)
+
+[node name="ColMiddle" type="VBoxContainer" parent="PageMargin/ContentCenter/Rows/Row1"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SciFiMenu" parent="PageMargin/ContentCenter/Rows/Row1/ColMiddle" instance=ExtResource("1_modular_tile")]
+custom_minimum_size = Vector2(512, 336)
+layout_mode = 2
+tile_text = "Sci-fi game menu"
+tile_width = 512.0
+tile_height = 336.0
+
+[node name="Buttons" type="VBoxContainer" parent="PageMargin/ContentCenter/Rows/Row1/ColMiddle/SciFiMenu/VB/ContentMargin/ContentSlot"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NewGame" parent="PageMargin/ContentCenter/Rows/Row1/ColMiddle/SciFiMenu/VB/ContentMargin/ContentSlot/Buttons" instance=ExtResource("4_btn_scifi")]
+layout_mode = 2
+button_text = "NEW GAME"
+
+[node name="Continue" parent="PageMargin/ContentCenter/Rows/Row1/ColMiddle/SciFiMenu/VB/ContentMargin/ContentSlot/Buttons" instance=ExtResource("4_btn_scifi")]
+layout_mode = 2
+button_text = "CONTINUE"
+
+[node name="Settings" parent="PageMargin/ContentCenter/Rows/Row1/ColMiddle/SciFiMenu/VB/ContentMargin/ContentSlot/Buttons" instance=ExtResource("4_btn_scifi")]
+layout_mode = 2
+button_text = "SETTINGS"
+
+[node name="Quit" parent="PageMargin/ContentCenter/Rows/Row1/ColMiddle/SciFiMenu/VB/ContentMargin/ContentSlot/Buttons" instance=ExtResource("4_btn_scifi")]
+layout_mode = 2
+button_text = "QUIT"
+
+[node name="StatIndicators" parent="PageMargin/ContentCenter/Rows/Row1/ColMiddle" instance=ExtResource("1_modular_tile")]
+custom_minimum_size = Vector2(512, 172)
+layout_mode = 2
+tile_text = "Stat indicators"
+tile_width = 512.0
+tile_height = 172.0
+
+[node name="StatsRow" type="HBoxContainer" parent="PageMargin/ContentCenter/Rows/Row1/ColMiddle/StatIndicators/VB/ContentMargin/ContentSlot"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Liquid1" type="ColorRect" parent="PageMargin/ContentCenter/Rows/Row1/ColMiddle/StatIndicators/VB/ContentMargin/ContentSlot/StatsRow"]
+material = SubResource("ShaderMaterial_liquid_1")
+custom_minimum_size = Vector2(108, 108)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Liquid2" type="ColorRect" parent="PageMargin/ContentCenter/Rows/Row1/ColMiddle/StatIndicators/VB/ContentMargin/ContentSlot/StatsRow"]
+material = SubResource("ShaderMaterial_liquid_2")
+custom_minimum_size = Vector2(108, 108)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Liquid3" type="ColorRect" parent="PageMargin/ContentCenter/Rows/Row1/ColMiddle/StatIndicators/VB/ContentMargin/ContentSlot/StatsRow"]
+material = SubResource("ShaderMaterial_liquid_3")
+custom_minimum_size = Vector2(108, 108)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ColRight" type="VBoxContainer" parent="PageMargin/ContentCenter/Rows/Row1"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MinimalButtons" parent="PageMargin/ContentCenter/Rows/Row1/ColRight" instance=ExtResource("1_modular_tile")]
+custom_minimum_size = Vector2(512, 300)
+layout_mode = 2
+tile_text = "Minimal buttons"
+tile_width = 512.0
+tile_height = 300.0
+
+[node name="BorderButtons" type="PanelContainer" parent="PageMargin/ContentCenter/Rows/Row1/ColRight/MinimalButtons/VB/ContentMargin/ContentSlot"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_minimal_bg")
+
+[node name="Buttons" type="VBoxContainer" parent="PageMargin/ContentCenter/Rows/Row1/ColRight/MinimalButtons/VB/ContentMargin/ContentSlot/BorderButtons"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Btn1" parent="PageMargin/ContentCenter/Rows/Row1/ColRight/MinimalButtons/VB/ContentMargin/ContentSlot/BorderButtons/Buttons" instance=ExtResource("3_btn_minimal")]
+layout_mode = 2
+
+[node name="Btn2" parent="PageMargin/ContentCenter/Rows/Row1/ColRight/MinimalButtons/VB/ContentMargin/ContentSlot/BorderButtons/Buttons" instance=ExtResource("3_btn_minimal")]
+layout_mode = 2
+
+[node name="Btn3" parent="PageMargin/ContentCenter/Rows/Row1/ColRight/MinimalButtons/VB/ContentMargin/ContentSlot/BorderButtons/Buttons" instance=ExtResource("3_btn_minimal")]
+layout_mode = 2
+
+[node name="SDFProgressBars" parent="PageMargin/ContentCenter/Rows/Row1/ColRight" instance=ExtResource("1_modular_tile")]
+custom_minimum_size = Vector2(512, 208)
+layout_mode = 2
+tile_text = "SDF progress bars"
+tile_width = 512.0
+tile_height = 208.0
+
+[node name="Bars" type="VBoxContainer" parent="PageMargin/ContentCenter/Rows/Row1/ColRight/SDFProgressBars/VB/ContentMargin/ContentSlot"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ProgressBar1" type="ColorRect" parent="PageMargin/ContentCenter/Rows/Row1/ColRight/SDFProgressBars/VB/ContentMargin/ContentSlot/Bars"]
+material = SubResource("ShaderMaterial_progress_1")
+custom_minimum_size = Vector2(380, 38)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ProgressBar2" type="ColorRect" parent="PageMargin/ContentCenter/Rows/Row1/ColRight/SDFProgressBars/VB/ContentMargin/ContentSlot/Bars"]
+material = SubResource("ShaderMaterial_progress_2")
+custom_minimum_size = Vector2(380, 38)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ProgressBar3" type="ColorRect" parent="PageMargin/ContentCenter/Rows/Row1/ColRight/SDFProgressBars/VB/ContentMargin/ContentSlot/Bars"]
+material = SubResource("ShaderMaterial_progress_3")
+custom_minimum_size = Vector2(380, 38)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Row2" type="HBoxContainer" parent="PageMargin/ContentCenter/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ScreenPanel" parent="PageMargin/ContentCenter/Rows/Row2" instance=ExtResource("1_modular_tile")]
+custom_minimum_size = Vector2(440, 288)
+layout_mode = 2
+tile_text = "Screen panel"
+tile_width = 440.0
+tile_height = 288.0
+
+[node name="LedTextPanel" type="Control" parent="PageMargin/ContentCenter/Rows/Row2/ScreenPanel/VB/ContentMargin/ContentSlot"]
+custom_minimum_size = Vector2(340, 200)
+layout_mode = 2
+
+[node name="LedBG" type="ColorRect" parent="PageMargin/ContentCenter/Rows/Row2/ScreenPanel/VB/ContentMargin/ContentSlot/LedTextPanel"]
+material = SubResource("ShaderMaterial_led_screen")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Rows/Row2/ScreenPanel/VB/ContentMargin/ContentSlot/LedTextPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 28
+
+[node name="PanelText" type="Label" parent="PageMargin/ContentCenter/Rows/Row2/ScreenPanel/VB/ContentMargin/ContentSlot/LedTextPanel/TextMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.878431, 0.9985, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.094, 0.243, 0.388, 0.2)
+theme_override_font_sizes/font_size = 18
+text = "This text block is a panel. It goes on multiple lines and tells you a long story.
+But right now I can't think of anything."
+autowrap_mode = 3
+
+[node name="ObjectiveFill" parent="PageMargin/ContentCenter/Rows/Row2" instance=ExtResource("1_modular_tile")]
+custom_minimum_size = Vector2(252, 288)
+layout_mode = 2
+tile_text = "Objective fill"
+tile_width = 252.0
+tile_height = 288.0
+
+[node name="Objectives" type="HBoxContainer" parent="PageMargin/ContentCenter/Rows/Row2/ObjectiveFill/VB/ContentMargin/ContentSlot"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ObjectiveA" type="Control" parent="PageMargin/ContentCenter/Rows/Row2/ObjectiveFill/VB/ContentMargin/ContentSlot/Objectives"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BG" type="ColorRect" parent="PageMargin/ContentCenter/Rows/Row2/ObjectiveFill/VB/ContentMargin/ContentSlot/Objectives/ObjectiveA"]
+material = SubResource("ShaderMaterial_objective_1")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="PageMargin/ContentCenter/Rows/Row2/ObjectiveFill/VB/ContentMargin/ContentSlot/Objectives/ObjectiveA"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ObjectiveB" type="Control" parent="PageMargin/ContentCenter/Rows/Row2/ObjectiveFill/VB/ContentMargin/ContentSlot/Objectives"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BG" type="ColorRect" parent="PageMargin/ContentCenter/Rows/Row2/ObjectiveFill/VB/ContentMargin/ContentSlot/Objectives/ObjectiveB"]
+material = SubResource("ShaderMaterial_objective_2")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="PageMargin/ContentCenter/Rows/Row2/ObjectiveFill/VB/ContentMargin/ContentSlot/Objectives/ObjectiveB"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LCDDotMatrixPanel" parent="PageMargin/ContentCenter/Rows/Row2" instance=ExtResource("1_modular_tile")]
+custom_minimum_size = Vector2(252, 288)
+layout_mode = 2
+tile_text = "LCD dot matrix panel"
+tile_width = 252.0
+tile_height = 288.0
+
+[node name="DotMatrix" type="ColorRect" parent="PageMargin/ContentCenter/Rows/Row2/LCDDotMatrixPanel/VB/ContentMargin/ContentSlot"]
+material = SubResource("ShaderMaterial_led_dotmatrix")
+custom_minimum_size = Vector2(210, 210)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ActivatableSlots" parent="PageMargin/ContentCenter/Rows/Row2" instance=ExtResource("1_modular_tile")]
+custom_minimum_size = Vector2(252, 288)
+layout_mode = 2
+tile_text = "Activatable slots"
+tile_width = 252.0
+tile_height = 288.0
+
+[node name="InventoryGrid" type="GridContainer" parent="PageMargin/ContentCenter/Rows/Row2/ActivatableSlots/VB/ContentMargin/ContentSlot"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="Slot1" parent="PageMargin/ContentCenter/Rows/Row2/ActivatableSlots/VB/ContentMargin/ContentSlot/InventoryGrid" instance=ExtResource("5_inv_slot")]
+layout_mode = 2
+slot_material = SubResource("ShaderMaterial_slot_1")
+
+[node name="Slot2" parent="PageMargin/ContentCenter/Rows/Row2/ActivatableSlots/VB/ContentMargin/ContentSlot/InventoryGrid" instance=ExtResource("5_inv_slot")]
+layout_mode = 2
+slot_material = SubResource("ShaderMaterial_slot_2")
+
+[node name="Slot3" parent="PageMargin/ContentCenter/Rows/Row2/ActivatableSlots/VB/ContentMargin/ContentSlot/InventoryGrid" instance=ExtResource("5_inv_slot")]
+layout_mode = 2
+slot_material = SubResource("ShaderMaterial_slot_3")
+
+[node name="Slot4" parent="PageMargin/ContentCenter/Rows/Row2/ActivatableSlots/VB/ContentMargin/ContentSlot/InventoryGrid" instance=ExtResource("5_inv_slot")]
+layout_mode = 2
+slot_material = SubResource("ShaderMaterial_slot_4")
+
+[node name="ProfileCard" parent="PageMargin/ContentCenter/Rows/Row2" instance=ExtResource("1_modular_tile")]
+custom_minimum_size = Vector2(252, 288)
+layout_mode = 2
+tile_text = "Profile card"
+tile_width = 252.0
+tile_height = 288.0
+
+[node name="CardImage" type="ColorRect" parent="PageMargin/ContentCenter/Rows/Row2/ProfileCard/VB/ContentMargin/ContentSlot"]
+material = SubResource("ShaderMaterial_profile_card")
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+mouse_filter = 2
+
+[editable path="PageMargin/ContentCenter/Rows/Row1/StylizedMenu"]
+[editable path="PageMargin/ContentCenter/Rows/Row1/ColMiddle/SciFiMenu"]
+[editable path="PageMargin/ContentCenter/Rows/Row1/ColMiddle/StatIndicators"]
+[editable path="PageMargin/ContentCenter/Rows/Row1/ColRight/MinimalButtons"]
+[editable path="PageMargin/ContentCenter/Rows/Row1/ColRight/SDFProgressBars"]
+[editable path="PageMargin/ContentCenter/Rows/Row2/ScreenPanel"]
+[editable path="PageMargin/ContentCenter/Rows/Row2/ObjectiveFill"]
+[editable path="PageMargin/ContentCenter/Rows/Row2/LCDDotMatrixPanel"]
+[editable path="PageMargin/ContentCenter/Rows/Row2/ActivatableSlots"]
+[editable path="PageMargin/ContentCenter/Rows/Row2/ProfileCard"]

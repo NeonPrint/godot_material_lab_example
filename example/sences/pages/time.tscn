@@ -1,0 +1,368 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://j2svyfvors15" path="res://example/sences/components/material_lab_tile.tscn" id="1_tile"]
+[ext_resource type="PackedScene" path="res://example/sences/components/material_lab_section_header.tscn" id="2_header"]
+[ext_resource type="Shader" path="res://example/sences/shaders/time/linear_time.gdshader" id="3_linear_time"]
+[ext_resource type="Shader" path="res://example/sences/shaders/time/easing_functions.gdshader" id="4_easing"]
+[ext_resource type="Shader" path="res://example/sences/shaders/time/time_displace.gdshader" id="5_displace"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_linear_time"]
+shader = ExtResource("3_linear_time")
+shader_parameter/speed = 0.5
+shader_parameter/circle_size = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_easing_linear"]
+shader = ExtResource("4_easing")
+shader_parameter/ease_type = 0
+shader_parameter/speed = 0.5
+shader_parameter/circle_size = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_easing_sine_in"]
+shader = ExtResource("4_easing")
+shader_parameter/ease_type = 1
+shader_parameter/speed = 0.5
+shader_parameter/circle_size = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_easing_sine_out"]
+shader = ExtResource("4_easing")
+shader_parameter/ease_type = 2
+shader_parameter/speed = 0.5
+shader_parameter/circle_size = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_easing_sine_in_out"]
+shader = ExtResource("4_easing")
+shader_parameter/ease_type = 3
+shader_parameter/speed = 0.5
+shader_parameter/circle_size = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_easing_cubic_in"]
+shader = ExtResource("4_easing")
+shader_parameter/ease_type = 4
+shader_parameter/speed = 0.5
+shader_parameter/circle_size = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_easing_cubic_out"]
+shader = ExtResource("4_easing")
+shader_parameter/ease_type = 5
+shader_parameter/speed = 0.5
+shader_parameter/circle_size = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_easing_cubic_in_out"]
+shader = ExtResource("4_easing")
+shader_parameter/ease_type = 6
+shader_parameter/speed = 0.5
+shader_parameter/circle_size = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_easing_quintic_in"]
+shader = ExtResource("4_easing")
+shader_parameter/ease_type = 7
+shader_parameter/speed = 0.5
+shader_parameter/circle_size = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_easing_quintic_out"]
+shader = ExtResource("4_easing")
+shader_parameter/ease_type = 8
+shader_parameter/speed = 0.5
+shader_parameter/circle_size = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_easing_quintic_in_out"]
+shader = ExtResource("4_easing")
+shader_parameter/ease_type = 9
+shader_parameter/speed = 0.5
+shader_parameter/circle_size = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_displace_1"]
+shader = ExtResource("5_displace")
+shader_parameter/example_type = 0
+shader_parameter/speed_1 = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_displace_2"]
+shader = ExtResource("5_displace")
+shader_parameter/example_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_displace_3"]
+shader = ExtResource("5_displace")
+shader_parameter/example_type = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_displace_4"]
+shader = ExtResource("5_displace")
+shader_parameter/example_type = 3
+shader_parameter/speed_4 = 0.1
+shader_parameter/time_offset_4 = -1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_displace_5"]
+shader = ExtResource("5_displace")
+shader_parameter/example_type = 4
+shader_parameter/warp_intensity = 0.6
+shader_parameter/warp_speed = -0.3
+shader_parameter/mask_size = 0.02
+shader_parameter/mask_glow_min = 0.35
+shader_parameter/mask_glow_max = 1.0
+shader_parameter/box_size = 0.4
+shader_parameter/box_glow_min = 0.0
+shader_parameter/box_glow_max = 0.3
+shader_parameter/animation_speed = 0.2
+shader_parameter/animation_min_distortion = 0.5
+shader_parameter/box_min_size = 0.9
+
+[node name="Time" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9254902, 0.9411765, 0.9490196, 1)
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="ContentCenter" type="CenterContainer" parent="PageMargin"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="PageMargin/ContentCenter"]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Column0" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SectionHeader" parent="PageMargin/ContentCenter/Columns/Column0" instance=ExtResource("2_header")]
+layout_mode = 2
+title_text = "LINEAR TIME"
+
+[node name="LinearTimeTitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/LinearTimeTitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Linear time"
+
+[node name="LinearTime" parent="PageMargin/ContentCenter/Columns/Column0" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Linear Time"
+effect_material = SubResource("ShaderMaterial_easing_linear")
+
+[node name="LoopsTitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/LoopsTitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Loops"
+
+[node name="LinearLoops" parent="PageMargin/ContentCenter/Columns/Column0" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Linear Loops"
+effect_material = SubResource("ShaderMaterial_linear_time")
+
+[node name="LoopsNoteMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+
+[node name="LoopsNote" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/LoopsNoteMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28627452, 0.61960787, 0.9490196, 1)
+theme_override_font_sizes/font_size = 18
+text = "- Simple time loop
+- Ping-pong
+- Switch"
+
+[node name="Column1" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SectionHeader" parent="PageMargin/ContentCenter/Columns/Column1" instance=ExtResource("2_header")]
+layout_mode = 2
+title_text = "EASING FUNCTIONS"
+
+[node name="HBCurves" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VBSineCurves" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBSineCurves"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBSineCurves/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Sine curves"
+
+[node name="Tiles" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBSineCurves"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EaseInSine" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBSineCurves/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Ease In Sine"
+effect_material = SubResource("ShaderMaterial_easing_sine_in")
+
+[node name="EaseOutSine" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBSineCurves/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Ease Out Sine"
+effect_material = SubResource("ShaderMaterial_easing_sine_out")
+
+[node name="EaseInOutSine" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBSineCurves/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Ease In Out Sine"
+effect_material = SubResource("ShaderMaterial_easing_sine_in_out")
+
+[node name="VBCubicCurves" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBCubicCurves"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBCubicCurves/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Cubic curves"
+
+[node name="Tiles" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBCubicCurves"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EaseInCubic" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBCubicCurves/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Ease In Cubic"
+effect_material = SubResource("ShaderMaterial_easing_cubic_in")
+
+[node name="EaseOutCubic" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBCubicCurves/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Ease Out Cubic"
+effect_material = SubResource("ShaderMaterial_easing_cubic_out")
+
+[node name="EaseInOutCubic" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBCubicCurves/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Ease In Out Cubic"
+effect_material = SubResource("ShaderMaterial_easing_cubic_in_out")
+
+[node name="VBQuinticCurves" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBQuinticCurves"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBQuinticCurves/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Quintic curves"
+
+[node name="Tiles" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBQuinticCurves"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EaseInQuintic" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBQuinticCurves/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Ease In Quintic"
+effect_material = SubResource("ShaderMaterial_easing_quintic_in")
+
+[node name="EaseOutQuintic" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBQuinticCurves/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Ease Out Quintic"
+effect_material = SubResource("ShaderMaterial_easing_quintic_out")
+
+[node name="EaseInOutQuintic" parent="PageMargin/ContentCenter/Columns/Column1/HBCurves/VBQuinticCurves/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Ease In Out Quintic"
+effect_material = SubResource("ShaderMaterial_easing_quintic_in_out")
+
+[node name="Column2" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SectionHeader" parent="PageMargin/ContentCenter/Columns/Column2" instance=ExtResource("2_header")]
+layout_mode = 2
+title_text = "TIME EFFECTS"
+
+[node name="VBTimeDisplace" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBTimeDisplace"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column2/VBTimeDisplace/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Time displace"
+
+[node name="Rows" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBTimeDisplace"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Row0" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBTimeDisplace/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TimeDisplace1" parent="PageMargin/ContentCenter/Columns/Column2/VBTimeDisplace/Rows/Row0" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Time Displace 1"
+effect_material = SubResource("ShaderMaterial_displace_1")
+
+[node name="TimeDisplace2" parent="PageMargin/ContentCenter/Columns/Column2/VBTimeDisplace/Rows/Row0" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Time Displace 2"
+effect_material = SubResource("ShaderMaterial_displace_2")
+
+[node name="TimeDisplace3" parent="PageMargin/ContentCenter/Columns/Column2/VBTimeDisplace/Rows/Row0" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Time Displace 3"
+effect_material = SubResource("ShaderMaterial_displace_3")
+
+[node name="Row1" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBTimeDisplace/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TimeDisplace4" parent="PageMargin/ContentCenter/Columns/Column2/VBTimeDisplace/Rows/Row1" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Time Displace 4"
+effect_material = SubResource("ShaderMaterial_displace_4")
+
+[node name="TimeDisplace5" parent="PageMargin/ContentCenter/Columns/Column2/VBTimeDisplace/Rows/Row1" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Time Displace 5 (Warp)"
+effect_material = SubResource("ShaderMaterial_displace_5")

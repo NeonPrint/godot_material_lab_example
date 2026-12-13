@@ -1,0 +1,31 @@
+Kenney Asset Packs — Creative Commons Zero (CC0 1.0 Universal)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Textures in this directory are derived from official CC0 asset packs created
+and distributed by Kenney (https://www.kenney.nl):
+
+1. Board Game Icons (https://kenney.nl/assets/board-game-icons)
+   - t_ui_sword.png     <- sword.png
+   - t_ui_shield.png    <- shield.png
+   - t_ui_bow.png       <- bow.png
+   - t_ui_potion.png    <- flask_full.png
+   - t_ui_cards.png     <- RGBA 4-channel SDF packed from suit_clubs.png (R),
+						   suit_diamonds.png (G), suit_hearts.png (B),
+						   suit_spades.png (A)
+
+2. Game Icons (https://kenney.nl/assets/game-icons)
+   - t_ui_numbers.png   <- RGB 3-channel SDF packed from digits extracted from
+						   button1.png (R), button2.png (G), button3.png (B)
+
+3. Shape Characters (https://kenney.nl/assets/shape-characters)
+   - t_ui_oxo.png       <- Asymmetric character portrait composed from
+						   yellow_body_squircle.png, face_d.png,
+						   hand_yellow_peace.png, hand_yellow_thumb.png,
+						   tile_background_tree_large.png, tile_coin.png,
+						   shadow.png
+
+4. Procedural (CC0 / Public Domain)
+   - t_ui_noise.png     <- Seamlessly tileable 256x256 periodic value noise
+
+All assets are free to use, modify, and redistribute in personal, educational,
+open-source, and commercial projects without restriction.

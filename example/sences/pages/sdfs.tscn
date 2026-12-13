@@ -1,0 +1,417 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://j2svyfvors15" path="res://example/sences/components/material_lab_tile.tscn" id="1_tile"]
+[ext_resource type="Shader" uid="uid://d00e7ibrvtes1" path="res://example/sences/shaders/sdfs/sdfs.gdshader" id="2_sdfs"]
+[ext_resource type="Shader" uid="uid://cyg0d0ac58bbm" path="res://example/sences/shaders/sdfs/sdf_boolean_operations.gdshader" id="3_bool"]
+[ext_resource type="Shader" uid="uid://cppc08plyqf8w" path="res://example/sences/shaders/sdfs/sdf_morphing.gdshader" id="4_morph"]
+[ext_resource type="Shader" uid="uid://br6shxup1nfu5" path="res://example/sences/shaders/sdfs/wave.gdshader" id="5_wave"]
+[ext_resource type="Shader" uid="uid://hxvqd5tcm0s7" path="res://example/sences/shaders/sdfs/sdf_effects.gdshader" id="6_effects"]
+[ext_resource type="Texture2D" uid="uid://djob03lxkkagl" path="res://textures/t_ui_numbers.png" id="7_numbers"]
+[ext_resource type="Texture2D" uid="uid://otk8u30cpvlr" path="res://textures/t_ui_cards.png" id="8_cards"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sdf_box"]
+shader = ExtResource("2_sdfs")
+shader_parameter/shape_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sdf_circle"]
+shader = ExtResource("2_sdfs")
+shader_parameter/shape_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sdf_hexagon"]
+shader = ExtResource("2_sdfs")
+shader_parameter/shape_type = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sdf_triangle"]
+shader = ExtResource("2_sdfs")
+shader_parameter/shape_type = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_union_exact"]
+shader = ExtResource("3_bool")
+shader_parameter/operation_mode = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_subtraction_exact"]
+shader = ExtResource("3_bool")
+shader_parameter/operation_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_intersection_exact"]
+shader = ExtResource("3_bool")
+shader_parameter/operation_mode = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_union_smooth"]
+shader = ExtResource("3_bool")
+shader_parameter/operation_mode = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_subtraction_smooth"]
+shader = ExtResource("3_bool")
+shader_parameter/operation_mode = 4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_intersection_smooth"]
+shader = ExtResource("3_bool")
+shader_parameter/operation_mode = 5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_smooth_blending"]
+shader = ExtResource("3_bool")
+shader_parameter/operation_mode = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_morph_1"]
+shader = ExtResource("4_morph")
+shader_parameter/morph_mode = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_morph_tex_1"]
+shader = ExtResource("4_morph")
+shader_parameter/morph_mode = 1
+shader_parameter/numbers_texture = ExtResource("7_numbers")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_morph_tex_2"]
+shader = ExtResource("4_morph")
+shader_parameter/morph_mode = 2
+shader_parameter/cards_texture = ExtResource("8_cards")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wave_1"]
+shader = ExtResource("5_wave")
+shader_parameter/round_corners_over_time = 0.0
+shader_parameter/slit_size = 0.9
+shader_parameter/slit_feather = 0.1
+shader_parameter/example_2 = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wave_2"]
+shader = ExtResource("5_wave")
+shader_parameter/round_corners_over_time = 1.0
+shader_parameter/slit_size = 0.9
+shader_parameter/slit_feather = 0.1
+shader_parameter/example_2 = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wave_3"]
+shader = ExtResource("5_wave")
+shader_parameter/round_corners_over_time = 1.0
+shader_parameter/slit_size = 0.9
+shader_parameter/slit_feather = 0.1
+shader_parameter/example_2 = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_effects_1"]
+shader = ExtResource("6_effects")
+shader_parameter/size = 0.5
+shader_parameter/corner_roundness = 0.0
+shader_parameter/shape_opacity = 1.0
+shader_parameter/shape_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_size = 0.5
+shader_parameter/shadow_glow = 0.5
+shader_parameter/shadow_opacity = 1.0
+shader_parameter/shadow_offset = Vector2(0, 0)
+shader_parameter/shadow_color = Color(1, 0, 0.863521, 1)
+shader_parameter/stroke_thickness = 0.2
+shader_parameter/stroke_opacity = 0.0
+shader_parameter/stroke_color = Color(0.979017, 0.571654, 1, 1)
+shader_parameter/animate_stroke = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_effects_2"]
+shader = ExtResource("6_effects")
+shader_parameter/size = 0.6
+shader_parameter/corner_roundness = 0.0
+shader_parameter/shape_opacity = 1.0
+shader_parameter/shape_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_size = 0.5
+shader_parameter/shadow_glow = 0.3
+shader_parameter/shadow_opacity = 1.0
+shader_parameter/shadow_offset = Vector2(0.03, -0.03)
+shader_parameter/shadow_color = Color(1, 0, 0.863521, 1)
+shader_parameter/stroke_thickness = 0.2
+shader_parameter/stroke_opacity = 0.0
+shader_parameter/stroke_color = Color(0.979017, 0.571654, 1, 1)
+shader_parameter/animate_stroke = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_effects_3"]
+shader = ExtResource("6_effects")
+shader_parameter/size = 0.7
+shader_parameter/corner_roundness = 0.0
+shader_parameter/shape_opacity = 1.0
+shader_parameter/shape_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_size = 0.6
+shader_parameter/shadow_glow = 0.3
+shader_parameter/shadow_opacity = 0.0
+shader_parameter/shadow_offset = Vector2(0.03, -0.03)
+shader_parameter/shadow_color = Color(0.636519, 0.636519, 0.636519, 1)
+shader_parameter/stroke_thickness = 0.5
+shader_parameter/stroke_opacity = 1.0
+shader_parameter/stroke_color = Color(1, 0, 0.862745, 1)
+shader_parameter/animate_stroke = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_effects_4"]
+shader = ExtResource("6_effects")
+shader_parameter/size = 0.7
+shader_parameter/corner_roundness = 0.5
+shader_parameter/shape_opacity = 1.0
+shader_parameter/shape_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_size = 0.6
+shader_parameter/shadow_glow = 0.3
+shader_parameter/shadow_opacity = 0.0
+shader_parameter/shadow_offset = Vector2(0.03, -0.03)
+shader_parameter/shadow_color = Color(0.636519, 0.636519, 0.636519, 1)
+shader_parameter/stroke_thickness = 0.2
+shader_parameter/stroke_opacity = 1.0
+shader_parameter/stroke_color = Color(1, 0, 0.862745, 1)
+shader_parameter/animate_stroke = false
+
+[node name="SDFs" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9254902, 0.9411765, 0.9490196, 1)
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="ContentCenter" type="CenterContainer" parent="PageMargin"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="PageMargin/ContentCenter"]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Column0" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBSDFs" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBSDFs"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBSDFs/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Signed distance fields (SDFs)"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBSDFs"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Box" parent="PageMargin/ContentCenter/Columns/Column0/VBSDFs/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Box"
+effect_material = SubResource("ShaderMaterial_sdf_box")
+
+[node name="Circle" parent="PageMargin/ContentCenter/Columns/Column0/VBSDFs/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Circle"
+effect_material = SubResource("ShaderMaterial_sdf_circle")
+
+[node name="Hexagon" parent="PageMargin/ContentCenter/Columns/Column0/VBSDFs/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Hexagon"
+effect_material = SubResource("ShaderMaterial_sdf_hexagon")
+
+[node name="Triangle" parent="PageMargin/ContentCenter/Columns/Column0/VBSDFs/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Triangle"
+effect_material = SubResource("ShaderMaterial_sdf_triangle")
+
+[node name="VBBooleanOperations" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBBooleanOperations"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBBooleanOperations/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "SDF boolean operations"
+
+[node name="Rows" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBBooleanOperations"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Row0" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBBooleanOperations/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="UnionExact" parent="PageMargin/ContentCenter/Columns/Column0/VBBooleanOperations/Rows/Row0" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Union Exact"
+effect_material = SubResource("ShaderMaterial_union_exact")
+
+[node name="SubtractionExact" parent="PageMargin/ContentCenter/Columns/Column0/VBBooleanOperations/Rows/Row0" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Subtraction Exact"
+effect_material = SubResource("ShaderMaterial_subtraction_exact")
+
+[node name="IntersectionExact" parent="PageMargin/ContentCenter/Columns/Column0/VBBooleanOperations/Rows/Row0" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Intersection Exact"
+effect_material = SubResource("ShaderMaterial_intersection_exact")
+
+[node name="Row1" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBBooleanOperations/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="UnionSmooth" parent="PageMargin/ContentCenter/Columns/Column0/VBBooleanOperations/Rows/Row1" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Union Smooth"
+effect_material = SubResource("ShaderMaterial_union_smooth")
+
+[node name="SubtractionSmooth" parent="PageMargin/ContentCenter/Columns/Column0/VBBooleanOperations/Rows/Row1" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Subtraction Smooth"
+effect_material = SubResource("ShaderMaterial_subtraction_smooth")
+
+[node name="IntersectionSmooth" parent="PageMargin/ContentCenter/Columns/Column0/VBBooleanOperations/Rows/Row1" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Intersection Smooth"
+effect_material = SubResource("ShaderMaterial_intersection_smooth")
+
+[node name="SmoothBlending" parent="PageMargin/ContentCenter/Columns/Column0/VBBooleanOperations/Rows/Row1" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Smooth Blending"
+effect_material = SubResource("ShaderMaterial_smooth_blending")
+
+[node name="Column1" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBMorphing" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBMorphing"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBMorphing/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "SDF morphing"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBMorphing"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SDFMorph" parent="PageMargin/ContentCenter/Columns/Column1/VBMorphing/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "SDF Morph"
+effect_material = SubResource("ShaderMaterial_morph_1")
+
+[node name="SDFTextureMorph" parent="PageMargin/ContentCenter/Columns/Column1/VBMorphing/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "SDF Texture Morph"
+effect_material = SubResource("ShaderMaterial_morph_tex_1")
+
+[node name="SDFTextureMorph2" parent="PageMargin/ContentCenter/Columns/Column1/VBMorphing/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "SDF Texture Morph 2"
+effect_material = SubResource("ShaderMaterial_morph_tex_2")
+
+[node name="VBWave" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBWave"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBWave/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "SDF modulation (Wave)"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBWave"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Wave1" parent="PageMargin/ContentCenter/Columns/Column1/VBWave/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Wave 1"
+effect_material = SubResource("ShaderMaterial_wave_1")
+
+[node name="Wave2" parent="PageMargin/ContentCenter/Columns/Column1/VBWave/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Wave 2"
+effect_material = SubResource("ShaderMaterial_wave_2")
+
+[node name="Wave3" parent="PageMargin/ContentCenter/Columns/Column1/VBWave/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Wave 3"
+effect_material = SubResource("ShaderMaterial_wave_3")
+
+[node name="Column2" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBEffects" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBEffects"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column2/VBEffects/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "SDF effects"
+
+[node name="Rows" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBEffects"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Row0" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBEffects/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Glow" parent="PageMargin/ContentCenter/Columns/Column2/VBEffects/Rows/Row0" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Glow"
+effect_material = SubResource("ShaderMaterial_effects_1")
+
+[node name="Shadow" parent="PageMargin/ContentCenter/Columns/Column2/VBEffects/Rows/Row0" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Shadow"
+effect_material = SubResource("ShaderMaterial_effects_2")
+
+[node name="Row1" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBEffects/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Stroke" parent="PageMargin/ContentCenter/Columns/Column2/VBEffects/Rows/Row1" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Stroke"
+effect_material = SubResource("ShaderMaterial_effects_3")
+
+[node name="RoundedCorners" parent="PageMargin/ContentCenter/Columns/Column2/VBEffects/Rows/Row1" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Rounded corners"
+effect_material = SubResource("ShaderMaterial_effects_4")

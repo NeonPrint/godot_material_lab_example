@@ -1,0 +1,279 @@
+[gd_scene format=3 uid="uid://cpkuqcokvrxrg"]
+
+[ext_resource type="PackedScene" uid="uid://j2svyfvors15" path="res://example/sences/components/material_lab_tile.tscn" id="1_tile"]
+[ext_resource type="Shader" uid="uid://baf4hksa41gaa" path="res://example/sences/shaders/transforms/translate.gdshader" id="2_translate"]
+[ext_resource type="Shader" uid="uid://dqhrugnxssa6l" path="res://example/sences/shaders/transforms/rotate.gdshader" id="3_rotate"]
+[ext_resource type="Shader" uid="uid://dqslxjn6d65dg" path="res://example/sences/shaders/transforms/scale.gdshader" id="4_scale"]
+[ext_resource type="Shader" uid="uid://dneew3gl6h0kd" path="res://example/sences/shaders/transforms/flip.gdshader" id="5_flip"]
+[ext_resource type="Shader" uid="uid://eh3a663l54v5" path="res://example/sences/shaders/transforms/symmetry.gdshader" id="6_symmetry"]
+[ext_resource type="Texture2D" uid="uid://be2vrbilidwt2" path="res://textures/t_ui_oxo.png" id="7_oxo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_translate_1"]
+shader = ExtResource("2_translate")
+shader_parameter/movement_speed = 0.5
+shader_parameter/movement_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_translate_2"]
+shader = ExtResource("2_translate")
+shader_parameter/movement_speed = 0.5
+shader_parameter/movement_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_translate_3"]
+shader = ExtResource("2_translate")
+shader_parameter/movement_speed = 0.5
+shader_parameter/movement_type = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rotate_1"]
+shader = ExtResource("3_rotate")
+shader_parameter/rotate_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rotate_2"]
+shader = ExtResource("3_rotate")
+shader_parameter/rotate_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rotate_3"]
+shader = ExtResource("3_rotate")
+shader_parameter/rotate_type = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scale_1"]
+shader = ExtResource("4_scale")
+shader_parameter/around_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scale_2"]
+shader = ExtResource("4_scale")
+shader_parameter/around_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flip_1"]
+shader = ExtResource("5_flip")
+shader_parameter/source_texture = ExtResource("7_oxo")
+shader_parameter/flip_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flip_2"]
+shader = ExtResource("5_flip")
+shader_parameter/source_texture = ExtResource("7_oxo")
+shader_parameter/flip_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_symmetry_1"]
+shader = ExtResource("6_symmetry")
+shader_parameter/source_texture = ExtResource("7_oxo")
+shader_parameter/use_box = false
+shader_parameter/mirror_y = true
+shader_parameter/scale = Vector2(1, 0.5)
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/rotation_speed = 0.0
+shader_parameter/rotation_a = 0.0
+shader_parameter/rotation_b = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_symmetry_2"]
+shader = ExtResource("6_symmetry")
+shader_parameter/source_texture = ExtResource("7_oxo")
+shader_parameter/use_box = true
+shader_parameter/mirror_y = true
+shader_parameter/scale = Vector2(6, 0.6)
+shader_parameter/offset = Vector2(0.75, 0.28)
+shader_parameter/rotation_speed = 0.8
+shader_parameter/rotation_a = -0.03
+shader_parameter/rotation_b = -0.06
+
+[node name="Transforms" type="Control" unique_id=3360867]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=402986260]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9254902, 0.9411765, 0.9490196, 1)
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="ContentCenter" type="CenterContainer" parent="PageMargin"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="PageMargin/ContentCenter"]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Column0" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBTranslate" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBTranslate"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBTranslate/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Translate"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBTranslate"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Translate1" parent="PageMargin/ContentCenter/Columns/Column0/VBTranslate/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Translate 1"
+effect_material = SubResource("ShaderMaterial_translate_1")
+
+[node name="Translate2" parent="PageMargin/ContentCenter/Columns/Column0/VBTranslate/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Translate 2"
+effect_material = SubResource("ShaderMaterial_translate_2")
+
+[node name="Translate3" parent="PageMargin/ContentCenter/Columns/Column0/VBTranslate/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Translate 3"
+effect_material = SubResource("ShaderMaterial_translate_3")
+
+[node name="VBRotate" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBRotate"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBRotate/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Rotate"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBRotate"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Rotate1" parent="PageMargin/ContentCenter/Columns/Column0/VBRotate/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Rotate 1"
+effect_material = SubResource("ShaderMaterial_rotate_1")
+
+[node name="Rotate2" parent="PageMargin/ContentCenter/Columns/Column0/VBRotate/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Rotate 2"
+effect_material = SubResource("ShaderMaterial_rotate_2")
+
+[node name="Rotate3" parent="PageMargin/ContentCenter/Columns/Column0/VBRotate/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Rotate 3"
+effect_material = SubResource("ShaderMaterial_rotate_3")
+
+[node name="Column1" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBScale" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBScale"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBScale/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Scale"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBScale"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Scale1" parent="PageMargin/ContentCenter/Columns/Column1/VBScale/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Scale 1"
+effect_material = SubResource("ShaderMaterial_scale_1")
+
+[node name="Scale2" parent="PageMargin/ContentCenter/Columns/Column1/VBScale/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Scale 2"
+effect_material = SubResource("ShaderMaterial_scale_2")
+
+[node name="VBFlip" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBFlip"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBFlip/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Flip"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBFlip"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Flip1" parent="PageMargin/ContentCenter/Columns/Column1/VBFlip/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Flip 1"
+effect_material = SubResource("ShaderMaterial_flip_1")
+
+[node name="Flip2" parent="PageMargin/ContentCenter/Columns/Column1/VBFlip/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Flip 2"
+effect_material = SubResource("ShaderMaterial_flip_2")
+
+[node name="Column2" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBSymmetry" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBSymmetry"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column2/VBSymmetry/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Symmetry"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBSymmetry"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Symmetry1" parent="PageMargin/ContentCenter/Columns/Column2/VBSymmetry/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Symmetry 1"
+effect_material = SubResource("ShaderMaterial_symmetry_1")
+
+[node name="Symmetry2" parent="PageMargin/ContentCenter/Columns/Column2/VBSymmetry/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Symmetry 2"
+effect_material = SubResource("ShaderMaterial_symmetry_2")

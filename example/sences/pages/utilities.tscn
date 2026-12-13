@@ -1,0 +1,231 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://j2svyfvors15" path="res://example/sences/components/material_lab_tile.tscn" id="1_tile"]
+[ext_resource type="Shader" uid="uid://cs20cmvnf54vs" path="res://example/sences/shaders/utilities/random.gdshader" id="2_random"]
+[ext_resource type="Shader" uid="uid://bgm737uh1ro70" path="res://example/sences/shaders/utilities/stepped_gradient.gdshader" id="3_stepped"]
+[ext_resource type="Shader" uid="uid://dceo66b5rp0mt" path="res://example/sences/shaders/utilities/pixelate.gdshader" id="4_pixelate"]
+[ext_resource type="Shader" uid="uid://cietvskgyh2t8" path="res://example/sences/shaders/utilities/ping_pong.gdshader" id="5_ping_pong"]
+[ext_resource type="Texture2D" uid="uid://be2vrbilidwt2" path="res://textures/t_ui_oxo.png" id="6_oxo"]
+[ext_resource type="Texture2D" uid="uid://djob03lxkkagl" path="res://textures/t_ui_numbers.png" id="7_numbers"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_random_1"]
+shader = ExtResource("2_random")
+shader_parameter/mode = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_random_2"]
+shader = ExtResource("2_random")
+shader_parameter/mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_random_3"]
+shader = ExtResource("2_random")
+shader_parameter/mode = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pixelate_1"]
+shader = ExtResource("4_pixelate")
+shader_parameter/mode = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pixelate_2"]
+shader = ExtResource("4_pixelate")
+shader_parameter/mode = 1
+shader_parameter/oxo_texture = ExtResource("6_oxo")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pixelate_3"]
+shader = ExtResource("4_pixelate")
+shader_parameter/mode = 2
+shader_parameter/numbers_texture = ExtResource("7_numbers")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stepped_1"]
+shader = ExtResource("3_stepped")
+shader_parameter/mode = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stepped_2"]
+shader = ExtResource("3_stepped")
+shader_parameter/mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stepped_3"]
+shader = ExtResource("3_stepped")
+shader_parameter/mode = 2
+shader_parameter/source_texture = ExtResource("6_oxo")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ping_pong_1"]
+shader = ExtResource("5_ping_pong")
+shader_parameter/mode = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ping_pong_2"]
+shader = ExtResource("5_ping_pong")
+shader_parameter/mode = 1
+
+[node name="Utilities" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9254902, 0.9411765, 0.9490196, 1)
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="ContentCenter" type="CenterContainer" parent="PageMargin"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="PageMargin/ContentCenter"]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Column0" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBRandom" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBRandom"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBRandom/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Random"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBRandom"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Random1" parent="PageMargin/ContentCenter/Columns/Column0/VBRandom/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Random 1"
+effect_material = SubResource("ShaderMaterial_random_1")
+
+[node name="Random2" parent="PageMargin/ContentCenter/Columns/Column0/VBRandom/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Random 2"
+effect_material = SubResource("ShaderMaterial_random_2")
+
+[node name="Random3" parent="PageMargin/ContentCenter/Columns/Column0/VBRandom/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Random 3"
+effect_material = SubResource("ShaderMaterial_random_3")
+
+[node name="VBPixelate" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBPixelate"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBPixelate/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Pixelate"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBPixelate"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Pixelate1" parent="PageMargin/ContentCenter/Columns/Column0/VBPixelate/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Pixelate 1"
+effect_material = SubResource("ShaderMaterial_pixelate_1")
+
+[node name="Pixelate2" parent="PageMargin/ContentCenter/Columns/Column0/VBPixelate/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Pixelate 2"
+effect_material = SubResource("ShaderMaterial_pixelate_2")
+
+[node name="Pixelate3" parent="PageMargin/ContentCenter/Columns/Column0/VBPixelate/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Pixelate 3"
+effect_material = SubResource("ShaderMaterial_pixelate_3")
+
+[node name="Column1" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBSteppedGradient" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBSteppedGradient"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBSteppedGradient/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Stepped gradient"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBSteppedGradient"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SteppedGradient1" parent="PageMargin/ContentCenter/Columns/Column1/VBSteppedGradient/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Stepped gradient 1"
+effect_material = SubResource("ShaderMaterial_stepped_1")
+
+[node name="SteppedGradient2" parent="PageMargin/ContentCenter/Columns/Column1/VBSteppedGradient/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Stepped gradient 2"
+effect_material = SubResource("ShaderMaterial_stepped_2")
+
+[node name="SteppedGradient3" parent="PageMargin/ContentCenter/Columns/Column1/VBSteppedGradient/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Stepped gradient 3"
+effect_material = SubResource("ShaderMaterial_stepped_3")
+
+[node name="VBPingPong" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBPingPong"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBPingPong/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Ping pong"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBPingPong"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PingPong1" parent="PageMargin/ContentCenter/Columns/Column1/VBPingPong/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Ping pong 1"
+effect_material = SubResource("ShaderMaterial_ping_pong_1")
+
+[node name="PingPong2" parent="PageMargin/ContentCenter/Columns/Column1/VBPingPong/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Ping pong 2"
+effect_material = SubResource("ShaderMaterial_ping_pong_2")

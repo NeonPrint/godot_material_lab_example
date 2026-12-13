@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://j2svyfvors15"]
+
+[ext_resource type="Script" uid="uid://tryo8kjxlun3" path="res://example/sences/components/material_lab_tile.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.14117648, 0.1764706, 0.2627451, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.28)
+shadow_size = 18
+shadow_offset = Vector2(4, 8)
+
+[node name="MaterialLabTile" type="PanelContainer" unique_id=647791966]
+custom_minimum_size = Vector2(180, 224)
+offset_right = 180.0
+offset_bottom = 224.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+script = ExtResource("1_script")
+
+[node name="VB" type="VBoxContainer" parent="." unique_id=304207681]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="EffectMargin" type="MarginContainer" parent="VB" unique_id=1662184107]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_top = 16
+
+[node name="ImageEffect" type="ColorRect" parent="VB/EffectMargin" unique_id=1187674210]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(136, 136)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NameMargin" type="MarginContainer" parent="VB" unique_id=1478314507]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="TextName" type="Label" parent="VB/NameMargin" unique_id=1292076724]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.8039216, 0.827451, 0.8666667, 1)
+theme_override_font_sizes/font_size = 18
+text = "Name on two long lines"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3

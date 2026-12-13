@@ -1,0 +1,318 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://j2svyfvors15" path="res://example/sences/components/material_lab_tile.tscn" id="1_tile"]
+[ext_resource type="Shader" path="res://example/sences/shaders/uv_distortions/slant.gdshader" id="2_slant"]
+[ext_resource type="Shader" path="res://example/sences/shaders/uv_distortions/skew.gdshader" id="3_skew"]
+[ext_resource type="Shader" path="res://example/sences/shaders/uv_distortions/polar_coordinates.gdshader" id="4_polar"]
+[ext_resource type="Shader" path="res://example/sences/shaders/uv_distortions/wave_warp.gdshader" id="5_wave_warp"]
+[ext_resource type="Shader" path="res://example/sences/shaders/uv_distortions/truchet_uvs.gdshader" id="6_truchet"]
+[ext_resource type="Texture2D" uid="uid://be2vrbilidwt2" path="res://textures/t_ui_oxo.png" id="7_oxo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_slant_1"]
+shader = ExtResource("2_slant")
+shader_parameter/slant_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_slant_2"]
+shader = ExtResource("2_slant")
+shader_parameter/slant_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_skew_1"]
+shader = ExtResource("3_skew")
+shader_parameter/source_texture = ExtResource("7_oxo")
+shader_parameter/example_1 = true
+shader_parameter/speed = 0.25
+shader_parameter/scale = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_skew_2"]
+shader = ExtResource("3_skew")
+shader_parameter/source_texture = ExtResource("7_oxo")
+shader_parameter/example_1 = false
+shader_parameter/speed = 0.05
+shader_parameter/scale = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_polar_1"]
+shader = ExtResource("4_polar")
+shader_parameter/example_2 = false
+shader_parameter/speed = 0.2
+shader_parameter/grid_tiling = 6.0
+shader_parameter/lerp_speed = 0.1
+shader_parameter/angle_line_color = Color(1, 0, 0, 1)
+shader_parameter/grid_color = Color(1, 1, 1, 1)
+shader_parameter/distance_line_color = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_polar_2"]
+shader = ExtResource("4_polar")
+shader_parameter/example_2 = true
+shader_parameter/speed = 0.2
+shader_parameter/grid_tiling = 6.0
+shader_parameter/lerp_speed = 0.1
+shader_parameter/angle_line_color = Color(1, 0, 0, 1)
+shader_parameter/grid_color = Color(1, 1, 1, 1)
+shader_parameter/distance_line_color = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wave_warp_1"]
+shader = ExtResource("5_wave_warp")
+shader_parameter/example_type = 0
+shader_parameter/amplitude_x = 0.07
+shader_parameter/amplitude_y = 0.05
+shader_parameter/frequency_x = 0.0
+shader_parameter/frequency_y = 10.0
+shader_parameter/circle_size = 0.7
+shader_parameter/glow_max = 0.05
+shader_parameter/outline_thickness = 0.03
+shader_parameter/subdivisions = 20.0
+shader_parameter/color_1 = Color(1, 0, 0, 1)
+shader_parameter/color_2 = Color(0, 0, 1, 1)
+shader_parameter/color_3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wave_warp_2"]
+shader = ExtResource("5_wave_warp")
+shader_parameter/example_type = 1
+shader_parameter/amplitude_x = 0.044
+shader_parameter/amplitude_y = -0.092
+shader_parameter/frequency_x = -5.0
+shader_parameter/frequency_y = 5.0
+shader_parameter/circle_size = 0.722446
+shader_parameter/glow_max = 0.669763
+shader_parameter/outline_thickness = 0.082
+shader_parameter/subdivisions = 20.0
+shader_parameter/color_1 = Color(0, 0, 0, 1)
+shader_parameter/color_2 = Color(0.7605, 1, 0.855, 1)
+shader_parameter/color_3 = Color(1, 0, 0.4471, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wave_warp_3"]
+shader = ExtResource("5_wave_warp")
+shader_parameter/example_type = 2
+shader_parameter/amplitude_x = -0.308
+shader_parameter/amplitude_y = 0.0
+shader_parameter/frequency_x = 0.0
+shader_parameter/frequency_y = 0.55
+shader_parameter/circle_size = 1.08
+shader_parameter/glow_max = 1.0
+shader_parameter/outline_thickness = 0.015
+shader_parameter/subdivisions = 20.0
+shader_parameter/color_1 = Color(1, 0, 0, 1)
+shader_parameter/color_2 = Color(0, 0, 1, 1)
+shader_parameter/color_3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_truchet_1"]
+shader = ExtResource("6_truchet")
+shader_parameter/source_texture = ExtResource("7_oxo")
+shader_parameter/example_1 = false
+shader_parameter/circle_size = 0.5
+shader_parameter/feather = 0.2
+shader_parameter/thickness = 0.116
+shader_parameter/truchet_tiling = 2.0
+shader_parameter/uv_flow_tiling = 6.0
+shader_parameter/random_seed = 5.0
+shader_parameter/alpha_boost = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_truchet_2"]
+shader = ExtResource("6_truchet")
+shader_parameter/source_texture = ExtResource("7_oxo")
+shader_parameter/example_1 = true
+shader_parameter/circle_size = 0.7
+shader_parameter/feather = 0.14
+shader_parameter/thickness = 0.1
+shader_parameter/truchet_tiling = 4.0
+shader_parameter/uv_flow_tiling = 10.0
+shader_parameter/random_seed = 5.0
+shader_parameter/alpha_boost = 1.5
+
+[node name="UVDistortions" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9254902, 0.9411765, 0.9490196, 1)
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="ContentCenter" type="CenterContainer" parent="PageMargin"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="PageMargin/ContentCenter"]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Column0" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBSlant" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBSlant"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBSlant/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Slant"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBSlant"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Slant1" parent="PageMargin/ContentCenter/Columns/Column0/VBSlant/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Slant 1"
+effect_material = SubResource("ShaderMaterial_slant_1")
+
+[node name="Slant2" parent="PageMargin/ContentCenter/Columns/Column0/VBSlant/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Slant 2"
+effect_material = SubResource("ShaderMaterial_slant_2")
+
+[node name="VBSkew" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBSkew"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBSkew/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Skew"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBSkew"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Skew1" parent="PageMargin/ContentCenter/Columns/Column0/VBSkew/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Skew 1"
+effect_material = SubResource("ShaderMaterial_skew_1")
+
+[node name="Skew2" parent="PageMargin/ContentCenter/Columns/Column0/VBSkew/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Skew 2"
+effect_material = SubResource("ShaderMaterial_skew_2")
+
+[node name="Column1" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBPolar" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBPolar"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBPolar/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Polar coordinates"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBPolar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PolarCoordinates1" parent="PageMargin/ContentCenter/Columns/Column1/VBPolar/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Polar Coordinates 1"
+effect_material = SubResource("ShaderMaterial_polar_1")
+
+[node name="PolarCoordinates2" parent="PageMargin/ContentCenter/Columns/Column1/VBPolar/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Polar Coordinates 2"
+effect_material = SubResource("ShaderMaterial_polar_2")
+
+[node name="VBWaveWarp" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBWaveWarp"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBWaveWarp/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Wave warp"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBWaveWarp"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WaveWarp1" parent="PageMargin/ContentCenter/Columns/Column1/VBWaveWarp/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Wave Warp 1"
+effect_material = SubResource("ShaderMaterial_wave_warp_1")
+
+[node name="WaveWarp2" parent="PageMargin/ContentCenter/Columns/Column1/VBWaveWarp/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Wave Warp 2"
+effect_material = SubResource("ShaderMaterial_wave_warp_2")
+
+[node name="WaveWarp3" parent="PageMargin/ContentCenter/Columns/Column1/VBWaveWarp/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Wave Warp 3"
+effect_material = SubResource("ShaderMaterial_wave_warp_3")
+
+[node name="Column2" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBTruchet" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBTruchet"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column2/VBTruchet/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Truchet UVs"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBTruchet"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TruchetUV1" parent="PageMargin/ContentCenter/Columns/Column2/VBTruchet/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Truchet UV 1"
+effect_material = SubResource("ShaderMaterial_truchet_1")
+
+[node name="TruchetUV2" parent="PageMargin/ContentCenter/Columns/Column2/VBTruchet/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Truchet UV 2"
+effect_material = SubResource("ShaderMaterial_truchet_2")

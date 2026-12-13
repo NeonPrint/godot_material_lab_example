@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://braqov5ucqcw7"]
+
+[ext_resource type="Script" uid="uid://b5lwjwnkq08r8" path="res://example/sences/components/applications_button_scifi.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://dtmavtomkk0lr" path="res://example/sences/shaders/applications/button_scifi.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_btn3"]
+shader = ExtResource("2_shader")
+shader_parameter/hovered = 1.0
+shader_parameter/button_color_1 = Color(0.194758, 0.912834, 1, 1)
+shader_parameter/button_color_2 = Color(0.707511, 0.957005, 1, 1)
+shader_parameter/button_color_3 = Color(0, 0.821021, 0.880374, 1)
+shader_parameter/pos_color_1 = 0.0
+shader_parameter/pos_color_2 = 0.526667
+shader_parameter/pos_color_3 = 0.72
+shader_parameter/slant_amount = 0.1
+shader_parameter/button_size_x = 0.7
+shader_parameter/button_size_x_hovered = 0.6
+shader_parameter/button_size_y = 0.6
+shader_parameter/button_size_y_hovered = 0.8
+shader_parameter/button_x_offset = 0.0
+shader_parameter/wave_repetitions = 8.0
+shader_parameter/wave_speed = 0.1
+shader_parameter/outline_glow_color = Color(0.590256, 1, 0.876982, 1)
+shader_parameter/outline_glow_min = 0.2
+shader_parameter/outline_glow_max = 0.346667
+shader_parameter/outline_thickness = -0.15
+shader_parameter/outline_height = 0.03
+shader_parameter/outline_height_hovered = 0.8
+shader_parameter/outline_opacity = 0.0
+shader_parameter/outline_opacity_hovered = 1.5
+
+[node name="ApplicationsButtonScifi" type="Control" unique_id=67779581]
+custom_minimum_size = Vector2(460, 60)
+layout_mode = 3
+anchors_preset = 0
+mouse_default_cursor_shape = 2
+script = ExtResource("1_script")
+
+[node name="ButtonBackground" type="ColorRect" parent="." unique_id=88074077]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_btn3")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ButtonLabel" type="Label" parent="." unique_id=1122561856]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "BUTTON TEXT"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,314 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://j2svyfvors15" path="res://example/sences/components/material_lab_tile.tscn" id="1_tile"]
+[ext_resource type="Shader" uid="uid://c6a13pd2iltal" path="res://example/sences/shaders/patterns/grid_tiling.gdshader" id="2_grid"]
+[ext_resource type="Shader" uid="uid://6yn2p8hby7va" path="res://example/sences/shaders/patterns/hexagonal_tiling.gdshader" id="3_hex"]
+[ext_resource type="Shader" uid="uid://csje450ouyc8p" path="res://example/sences/shaders/patterns/truchet_mask.gdshader" id="4_truchet"]
+[ext_resource type="Shader" uid="uid://bydw31rgqy10x" path="res://example/sences/shaders/patterns/halftone.gdshader" id="5_halftone"]
+[ext_resource type="Texture2D" uid="uid://otk8u30cpvlr" path="res://textures/t_ui_cards.png" id="6_cards"]
+[ext_resource type="Texture2D" uid="uid://doi8meiof6avp" path="res://textures/t_ui_noise.png" id="7_noise"]
+[ext_resource type="Texture2D" uid="uid://be2vrbilidwt2" path="res://textures/t_ui_oxo.png" id="8_oxo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grid_1"]
+shader = ExtResource("2_grid")
+shader_parameter/cards_texture = ExtResource("6_cards")
+shader_parameter/example_type = 0
+shader_parameter/glow_min = 0.3
+shader_parameter/glow_max = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grid_2"]
+shader = ExtResource("2_grid")
+shader_parameter/cards_texture = ExtResource("6_cards")
+shader_parameter/example_type = 1
+shader_parameter/glow_min = 0.3
+shader_parameter/glow_max = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hex_1"]
+shader = ExtResource("3_hex")
+shader_parameter/cards_texture = ExtResource("6_cards")
+shader_parameter/noise_texture = ExtResource("7_noise")
+shader_parameter/example_type = 0
+shader_parameter/tiling = 4.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hex_2"]
+shader = ExtResource("3_hex")
+shader_parameter/cards_texture = ExtResource("6_cards")
+shader_parameter/noise_texture = ExtResource("7_noise")
+shader_parameter/example_type = 1
+shader_parameter/tiling = 4.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_truchet_1"]
+shader = ExtResource("4_truchet")
+shader_parameter/example_type = 0
+shader_parameter/truchet_tiling = 6.0
+shader_parameter/line_thickness = 0.15
+shader_parameter/feather = 0.03
+shader_parameter/wave_max_iterations = 4.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_truchet_2"]
+shader = ExtResource("4_truchet")
+shader_parameter/example_type = 2
+shader_parameter/truchet_tiling = 8.0
+shader_parameter/line_thickness = 0.18
+shader_parameter/feather = 0.06
+shader_parameter/wave_max_iterations = 4.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_truchet_3"]
+shader = ExtResource("4_truchet")
+shader_parameter/example_type = 3
+shader_parameter/truchet_tiling = 8.0
+shader_parameter/line_thickness = 0.18
+shader_parameter/feather = 0.04
+shader_parameter/wave_max_iterations = 4.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_truchet_4"]
+shader = ExtResource("4_truchet")
+shader_parameter/example_type = 1
+shader_parameter/truchet_tiling = 4.0
+shader_parameter/line_thickness = 0.18
+shader_parameter/feather = 0.5
+shader_parameter/wave_max_iterations = 4.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_halftone_1"]
+shader = ExtResource("5_halftone")
+shader_parameter/example_type = 0
+shader_parameter/source_texture = ExtResource("8_oxo")
+shader_parameter/dot_density = 30.0
+shader_parameter/dot_min_size = -0.2
+shader_parameter/dot_max_size = 0.8
+shader_parameter/dot_glow_min = 0.0
+shader_parameter/dot_glow_max = 0.5
+shader_parameter/dot_roundness = 0.0
+shader_parameter/halftone_pan_speed = Vector2(-0.01, 0.005)
+shader_parameter/halftone_pattern_rotation = 0.08
+shader_parameter/gradient_color_1 = Color(0.658823, 0.988235, 0.525491, 1)
+shader_parameter/gradient_color_2 = Color(0.984314, 1, 0, 1)
+shader_parameter/bg_box_color = Color(0.988235, 0, 0.42353, 1)
+shader_parameter/radial_gradient_size = 0.5
+shader_parameter/blind_mask_tiling = 3.0
+shader_parameter/blind_mask_progress = 1.289903
+shader_parameter/blind_mask_feather = -0.908
+shader_parameter/middle_mask_rotation = -0.04
+shader_parameter/middle_mask_strength = -0.094
+shader_parameter/skew_amount = 0.12
+shader_parameter/skew_rotation = -0.556
+shader_parameter/skew_mask_threshold = 0.0
+shader_parameter/skew_mask_feather = 0.002
+shader_parameter/box_scale = 0.95
+shader_parameter/box_scale_center = Vector2(1.780409, 0.866695)
+shader_parameter/bg_box_scale = 0.899
+shader_parameter/bg_box_scale_center = Vector2(1, 0.5)
+shader_parameter/bg_box_skew_amount = 0.14
+shader_parameter/bg_box_skew_rotation = 0.528
+shader_parameter/bg_box_threshold = -0.016
+shader_parameter/bg_box_feather = 0.005
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_halftone_2"]
+shader = ExtResource("5_halftone")
+shader_parameter/example_type = 1
+shader_parameter/source_texture = ExtResource("6_cards")
+shader_parameter/dot_density = 30.0
+shader_parameter/dot_min_size = 0.25
+shader_parameter/dot_max_size = 1.1
+shader_parameter/dot_glow_min = 0.0
+shader_parameter/dot_glow_max = 0.5
+shader_parameter/dot_roundness = 0.5
+shader_parameter/halftone_pan_speed = Vector2(-0.01, 0.005)
+shader_parameter/halftone_pattern_rotation = 0.125
+shader_parameter/gradient_color_1 = Color(0.617405, 0, 0.988235, 1)
+shader_parameter/gradient_color_2 = Color(1, 0.079887, 0, 1)
+shader_parameter/radial_gradient_size = 0.417867
+shader_parameter/animation_speed = 0.6
+shader_parameter/box_scale_min = 0.75
+shader_parameter/box_scale_max = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_halftone_3"]
+shader = ExtResource("5_halftone")
+shader_parameter/example_type = 2
+shader_parameter/source_texture = ExtResource("8_oxo")
+shader_parameter/dot_density = 50.0
+shader_parameter/dot_min_size = -0.2
+shader_parameter/dot_max_size = 1.1
+shader_parameter/dot_glow_min = 0.0
+shader_parameter/dot_glow_max = 0.5
+shader_parameter/dot_roundness = 1.0
+shader_parameter/halftone_pan_speed = Vector2(-0.02, 0.02)
+shader_parameter/halftone_pattern_rotation = 0.1
+shader_parameter/gradient_color_1 = Color(0.372416, 0, 0.608135, 1)
+shader_parameter/gradient_color_2 = Color(0.861595, 1, 0.995914, 1)
+shader_parameter/box_scale = 1.15
+
+[node name="Patterns" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9254902, 0.9411765, 0.9490196, 1)
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="ContentCenter" type="CenterContainer" parent="PageMargin"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="PageMargin/ContentCenter"]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Column0" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBGridTiling" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBGridTiling"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBGridTiling/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Grid tiling"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBGridTiling"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GridTiling1" parent="PageMargin/ContentCenter/Columns/Column0/VBGridTiling/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Grid Tiling 1"
+effect_material = SubResource("ShaderMaterial_grid_1")
+
+[node name="GridTiling2" parent="PageMargin/ContentCenter/Columns/Column0/VBGridTiling/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Grid Tiling 2"
+effect_material = SubResource("ShaderMaterial_grid_2")
+
+[node name="VBHexagonalTiling" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBHexagonalTiling"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBHexagonalTiling/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Hexagonal tiling"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBHexagonalTiling"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HexagonalTiling" parent="PageMargin/ContentCenter/Columns/Column0/VBHexagonalTiling/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Hexagonal Tiling"
+effect_material = SubResource("ShaderMaterial_hex_1")
+
+[node name="HexagonalPattern" parent="PageMargin/ContentCenter/Columns/Column0/VBHexagonalTiling/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Hexagonal Pattern"
+effect_material = SubResource("ShaderMaterial_hex_2")
+
+[node name="Column1" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBTruchet" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBTruchet"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBTruchet/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Truchet"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBTruchet"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Truchet1" parent="PageMargin/ContentCenter/Columns/Column1/VBTruchet/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Truchet 1"
+effect_material = SubResource("ShaderMaterial_truchet_1")
+
+[node name="Truchet2" parent="PageMargin/ContentCenter/Columns/Column1/VBTruchet/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Truchet 2"
+effect_material = SubResource("ShaderMaterial_truchet_2")
+
+[node name="Truchet3" parent="PageMargin/ContentCenter/Columns/Column1/VBTruchet/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Truchet 3"
+effect_material = SubResource("ShaderMaterial_truchet_3")
+
+[node name="Truchet4" parent="PageMargin/ContentCenter/Columns/Column1/VBTruchet/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Truchet 4"
+effect_material = SubResource("ShaderMaterial_truchet_4")
+
+[node name="VBHalftone" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBHalftone"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBHalftone/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Halftone"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBHalftone"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Halftone1" parent="PageMargin/ContentCenter/Columns/Column1/VBHalftone/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Halftone 1"
+effect_material = SubResource("ShaderMaterial_halftone_1")
+
+[node name="Halftone2" parent="PageMargin/ContentCenter/Columns/Column1/VBHalftone/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Halftone 2"
+effect_material = SubResource("ShaderMaterial_halftone_2")
+
+[node name="Halftone3" parent="PageMargin/ContentCenter/Columns/Column1/VBHalftone/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Halftone 3"
+effect_material = SubResource("ShaderMaterial_halftone_3")

@@ -1,0 +1,265 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://j2svyfvors15" path="res://example/sences/components/material_lab_tile.tscn" id="1_tile"]
+[ext_resource type="Shader" uid="uid://bqqb2jmuaavhs" path="res://example/sences/shaders/gradients/linear_gradient.gdshader" id="2_linear"]
+[ext_resource type="Shader" uid="uid://bhu76w4mag6vd" path="res://example/sences/shaders/gradients/radial_gradient.gdshader" id="3_radial"]
+[ext_resource type="Shader" uid="uid://dq0gy71w5v2cy" path="res://example/sences/shaders/gradients/angle_gradient.gdshader" id="4_angle"]
+[ext_resource type="Shader" uid="uid://bv11mdstitnyu" path="res://example/sences/shaders/gradients/square_gradient.gdshader" id="5_square"]
+[ext_resource type="Shader" uid="uid://dgpfgtu7q2ovc" path="res://example/sences/shaders/gradients/remappable_gradient.gdshader" id="6_remappable"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_linear_1"]
+shader = ExtResource("2_linear")
+shader_parameter/vertical = false
+shader_parameter/mirrored = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_linear_2"]
+shader = ExtResource("2_linear")
+shader_parameter/vertical = true
+shader_parameter/mirrored = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_linear_3"]
+shader = ExtResource("2_linear")
+shader_parameter/vertical = false
+shader_parameter/mirrored = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_remappable_1"]
+shader = ExtResource("6_remappable")
+shader_parameter/colors = false
+shader_parameter/cycle_gradients = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_remappable_2"]
+shader = ExtResource("6_remappable")
+shader_parameter/colors = true
+shader_parameter/cycle_gradients = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_remappable_3"]
+shader = ExtResource("6_remappable")
+shader_parameter/colors = true
+shader_parameter/cycle_gradients = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_angle_1"]
+shader = ExtResource("4_angle")
+shader_parameter/remapped = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_angle_2"]
+shader = ExtResource("4_angle")
+shader_parameter/remapped = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_square_1"]
+shader = ExtResource("5_square")
+shader_parameter/frame = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_square_2"]
+shader = ExtResource("5_square")
+shader_parameter/frame = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_radial_1"]
+shader = ExtResource("3_radial")
+shader_parameter/ring = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_radial_2"]
+shader = ExtResource("3_radial")
+shader_parameter/ring = true
+
+[node name="Gradients" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9254902, 0.9411765, 0.9490196, 1)
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="ContentCenter" type="CenterContainer" parent="PageMargin"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="PageMargin/ContentCenter"]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Column0" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBLinear" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBLinear"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBLinear/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Linear"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBLinear"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LinearGradient1" parent="PageMargin/ContentCenter/Columns/Column0/VBLinear/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Linear gradient 1"
+effect_material = SubResource("ShaderMaterial_linear_1")
+
+[node name="LinearGradient2" parent="PageMargin/ContentCenter/Columns/Column0/VBLinear/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Linear gradient 2"
+effect_material = SubResource("ShaderMaterial_linear_2")
+
+[node name="LinearGradient3" parent="PageMargin/ContentCenter/Columns/Column0/VBLinear/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Linear gradient 3"
+effect_material = SubResource("ShaderMaterial_linear_3")
+
+[node name="VBRemappable" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBRemappable"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column0/VBRemappable/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Remappable"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column0/VBRemappable"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RemappableGradient1" parent="PageMargin/ContentCenter/Columns/Column0/VBRemappable/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Remappable gradient 1"
+effect_material = SubResource("ShaderMaterial_remappable_1")
+
+[node name="RemappableGradient2" parent="PageMargin/ContentCenter/Columns/Column0/VBRemappable/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Remappable gradient 2"
+effect_material = SubResource("ShaderMaterial_remappable_2")
+
+[node name="RemappableGradient3" parent="PageMargin/ContentCenter/Columns/Column0/VBRemappable/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Remappable gradient 3"
+effect_material = SubResource("ShaderMaterial_remappable_3")
+
+[node name="Column1" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBAngle" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBAngle"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBAngle/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Angle"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBAngle"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AngleGradient1" parent="PageMargin/ContentCenter/Columns/Column1/VBAngle/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Angle gradient 1"
+effect_material = SubResource("ShaderMaterial_angle_1")
+
+[node name="AngleGradient2" parent="PageMargin/ContentCenter/Columns/Column1/VBAngle/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Angle gradient 2"
+effect_material = SubResource("ShaderMaterial_angle_2")
+
+[node name="VBSquare" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBSquare"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column1/VBSquare/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Square"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column1/VBSquare"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SquareGradient1" parent="PageMargin/ContentCenter/Columns/Column1/VBSquare/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Square gradient 1"
+effect_material = SubResource("ShaderMaterial_square_1")
+
+[node name="SquareGradient2" parent="PageMargin/ContentCenter/Columns/Column1/VBSquare/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Square gradient 2"
+effect_material = SubResource("ShaderMaterial_square_2")
+
+[node name="Column2" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBRadial" type="VBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleMargin" type="MarginContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBRadial"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="PageMargin/ContentCenter/Columns/Column2/VBRadial/TitleMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.1882353, 0.22352941, 1)
+theme_override_font_sizes/font_size = 24
+text = "Radial"
+
+[node name="Tiles" type="HBoxContainer" parent="PageMargin/ContentCenter/Columns/Column2/VBRadial"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RadialGradient1" parent="PageMargin/ContentCenter/Columns/Column2/VBRadial/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Radial gradient 1"
+effect_material = SubResource("ShaderMaterial_radial_1")
+
+[node name="RadialGradient2" parent="PageMargin/ContentCenter/Columns/Column2/VBRadial/Tiles" instance=ExtResource("1_tile")]
+layout_mode = 2
+effect_name = "Radial gradient 2"
+effect_material = SubResource("ShaderMaterial_radial_2")
